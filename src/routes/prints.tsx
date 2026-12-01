@@ -46,7 +46,7 @@ function RouteComponent() {
         <div className = "flex flex-row justify-between w-full">
           <div className = "flex flex-row items-center text-center gap-3 mr-10 justify-center">
                 From {isOnSale && <p className = "lg:text-xl text-lg  line-through decoration-2 lg:decoration-2 opacity-30 font-light mt-10 mb-10 text-center">${ (print.prints[0].price)}</p>}
-                <p className='lg:text-2xl text-xl  bg-[#FAD305] lg:font-BOLD mt-10 mb-10 text-center'>${( isOnSale ? (print.prints[0].price - (print.prints[0].price * SALE.percentOff /100 )) : print.prints[0].price).toLocaleString()}</p>
+                <p className={`lg:text-2xl text-xl ${isOnSale ? " bg-[#FAD305]": ""}  lg:font-BOLD mt-10 mb-10 text-center`}>${( isOnSale ? (print.prints[0].price - (print.prints[0].price * SALE.percentOff /100 )) : print.prints[0].price).toLocaleString()}</p>
                 </div></div></Link>
           </div>
 
