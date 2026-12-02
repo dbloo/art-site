@@ -1,4 +1,4 @@
-export const isOnSale = true;
+export const isOnSale = false;
 export const SALE_PERCENTAGE = 0.50
 
 

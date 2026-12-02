@@ -1,5 +1,5 @@
 
-export const sellingPrints = ["Sundown", "Moore", "What if not! Complete??", "SRII", "Heelflip", "Horizon", "Mr.Crystal", "After You", "Foreign Rhymes with Orange", "Flatground", "Unplugged"]
+export const sellingPrints = ["Sundown", "Moore", "What if not! Complete??", "SRII", "Heelflip", "Horizon", "Mr.Crystal", "After You", "Foreign Rhymes with Orange", "Flatground", "Unplugged", "Cartillage"]
 export const sellingOriginals = ["Big Top", "After You", "Mr. Crystal", "Horizon", "Adequate Natural", "Catch and Release", "Sundown", "Heavy", "Show Your Face", "Unplugged"]
 
 
@@ -235,6 +235,27 @@ export const products = {
             images: ["/assets/products/unplugged-large.webp"],
             productImage: "/assets/products/unplugged.jpg",
             thumbnail:["/assets/products/unplugged-thumbnail.webp"],
+            description: "",
+            year: "2026"
+
+
+        },
+
+        {
+            id: 8,
+            name: "Cartillage",
+            slug: "cartillage",
+            medium: "Acrylic on canvas",
+            size: "11 x 14 inches",
+            price: 250,
+            prints: [
+               {sizes: "8 x 10 in.", price: 50},
+                {sizes: "10 x 12 in.", price: 95},
+                {sizes: "20 x 24 in.", price: 150},
+            ],
+            images: ["/assets/products/cartillage-large.webp"],
+            productImage: "/assets/products/cartillage.jpg",
+            thumbnail:["/assets/products/cartillage-thumbnail.webp"],
             description: "",
             year: "2026"
 
