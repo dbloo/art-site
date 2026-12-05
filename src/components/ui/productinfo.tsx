@@ -1,5 +1,6 @@
 import { products } from '@/siteinfo/products'
 import { items } from '@/siteinfo/gallery'
+import {flyers} from '@/siteinfo/flyers'
 import { useState, useEffect } from 'react'
 import {getStock} from "@/serverFunctions/stock"
 import { StyledButton, Button} from './button'
@@ -7,11 +8,28 @@ import {QuantitySelector} from "./quantityselector"
 import {Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectValue, SelectTrigger} from './select'
 import {Spinner} from './spinner'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate, useRouter, useCanGoBack } from '@tanstack/react-router'
 import { useCart } from '#/context/CartContext'
 import {GalleryCarousel} from './carousel'
 import {isOnSale, SALE} from './sale'
 import { applySale } from './sale'
+
+
+
+type Item = {
+    id: number;
+    name: string;
+    slug: string;
+    medium: string;
+    size: string;
+    images: string[];
+    description: string;
+    year: string;
+    thumbnail: string;
+    isSeries: boolean;
+    series?: string;
+  
+}
 
 export function ProductInfoPrints ({slug} : {slug: string}) {
 
@@ -346,3 +364,72 @@ export function ItemInfoPaintings ({slug} : {slug:string}){
 
 }
 
+
+export function ItemInfo ({list, slug} : {list?: Item[], slug:string}){
+
+    const router = useRouter();
+  const canGoBack = useCanGoBack();
+
+  const handleBack = () => {
+    if (canGoBack) {
+      router.history.back();
+    } else {
+      // fallback if the user landed here directly (shared link, new tab)
+      router.navigate({ to: "/" });
+    }
+  };
+
+    const flyer = list?.find((flyer) => flyer.slug === slug);
+
+
+
+      
+
+
+      function getTitleClass(title: string) {
+        const len = title.length;
+        if (len <= 8) return "text-5xl";
+        if (len <= 14) return "text-4xl";
+        if (len <= 20) return "text-xl";
+        return "text-xl";
+}
+
+    
+
+     return (
+        <div className='rise-in mb-30 lg:w-screen lg:min-h-200 w-full h-full lg:h-auto justify-center flex items-center transition-all ease-in-out duration-75'>
+
+        <div className="justify-center w-full lg:pt-30 pt-25 h-auto  relative  flex flex-col  gap-5 lg:px-60  p-5 ">
+           <Button onClick={handleBack} className = " cursor-pointer hover:bg-black/10 justify-baseline items-center w-25 z-10  bg-white text-black border border-black"><ChevronLeft></ChevronLeft>Back </Button>
+
+        <div className='   w-full gap-5 h-auto lg:h-5/6 flex flex-col lg:flex-row lg:p-8 p-5 border z-1000 bg-white  border-black rounded-2xl'>
+
+
+                <GalleryCarousel images = {flyer ? flyer?.images : []}></GalleryCarousel>
+      
+            <div className = "lg:ml-10 flex flex-col gap-5 text-left w-full">
+                <h1 className={`text-4xl text-center lg:text-6xl  lg:text-left font-bold mt-5 w-full break-all ${getTitleClass(flyer?.name)} `}>{flyer?.name}</h1>
+
+                <div className='flex flex-col gap-1'>
+                <p className='opacity-80 font-light w-full lg:w-150'><strong>Year: </strong>{flyer?.year ?? ""} </p>
+                <div className='opacity-80 font-light w-full lg:w-150 flex flex-col gap-2'>
+                </div>
+                </div>
+                
+
+            {flyer?.description != "" && <><hr className=' w-full border-black/30 mb-5'/>
+
+            <p>{flyer?.description}</p></>}
+ 
+
+               
+                {/* {painting?.forSale && <StyledButton className = "mt-20" to={`/original/${painting.slug}`}>This painting is for sale <ChevronRight></ChevronRight></StyledButton>} */}
+                
+            </div>
+        </div>
+        
+        </div>
+        </div>
+    )
+
+}

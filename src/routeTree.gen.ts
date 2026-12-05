@@ -13,8 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CoverartRouteImport } from './routes/coverart'
 import { Route as DrawingsRouteImport } from './routes/drawings'
+import { Route as FlyersRouteImport } from './routes/flyers'
 import { Route as GraphicdesignRouteImport } from './routes/graphicdesign'
+import { Route as LogosRouteImport } from './routes/logos'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as OriginalsRouteImport } from './routes/originals'
 import { Route as PaintingsRouteImport } from './routes/paintings'
@@ -22,6 +25,10 @@ import { Route as PrintsRouteImport } from './routes/prints'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout/success'
+import { Route as CoverSlugRouteImport } from './routes/cover/$slug'
+import { Route as DrawingSlugRouteImport } from './routes/drawing/$slug'
+import { Route as FlyerSlugRouteImport } from './routes/flyer/$slug'
+import { Route as LogoSlugRouteImport } from './routes/logo/$slug'
 import { Route as OriginalSlugRouteImport } from './routes/original/$slug'
 import { Route as PaintingSlugRouteImport } from './routes/painting/$slug'
 import { Route as PrintSlugRouteImport } from './routes/print/$slug'
@@ -50,14 +57,29 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoverartRoute = CoverartRouteImport.update({
+  id: '/coverart',
+  path: '/coverart',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DrawingsRoute = DrawingsRouteImport.update({
   id: '/drawings',
   path: '/drawings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FlyersRoute = FlyersRouteImport.update({
+  id: '/flyers',
+  path: '/flyers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GraphicdesignRoute = GraphicdesignRouteImport.update({
   id: '/graphicdesign',
   path: '/graphicdesign',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogosRoute = LogosRouteImport.update({
+  id: '/logos',
+  path: '/logos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsletterRoute = NewsletterRouteImport.update({
@@ -93,6 +115,26 @@ const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
 const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
   id: '/checkout/success',
   path: '/checkout/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoverSlugRoute = CoverSlugRouteImport.update({
+  id: '/cover/$slug',
+  path: '/cover/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DrawingSlugRoute = DrawingSlugRouteImport.update({
+  id: '/drawing/$slug',
+  path: '/drawing/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlyerSlugRoute = FlyerSlugRouteImport.update({
+  id: '/flyer/$slug',
+  path: '/flyer/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogoSlugRoute = LogoSlugRouteImport.update({
+  id: '/logo/$slug',
+  path: '/logo/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OriginalSlugRoute = OriginalSlugRouteImport.update({
@@ -136,8 +178,11 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/coverart': typeof CoverartRoute
   '/drawings': typeof DrawingsRoute
+  '/flyers': typeof FlyersRoute
   '/graphicdesign': typeof GraphicdesignRoute
+  '/logos': typeof LogosRoute
   '/newsletter': typeof NewsletterRoute
   '/originals': typeof OriginalsRoute
   '/paintings': typeof PaintingsRoute
@@ -145,6 +190,10 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/checkout/success': typeof CheckoutSuccessRoute
+  '/cover/$slug': typeof CoverSlugRoute
+  '/drawing/$slug': typeof DrawingSlugRoute
+  '/flyer/$slug': typeof FlyerSlugRoute
+  '/logo/$slug': typeof LogoSlugRoute
   '/original/$slug': typeof OriginalSlugRoute
   '/painting/$slug': typeof PaintingSlugRoute
   '/print/$slug': typeof PrintSlugRoute
@@ -158,8 +207,11 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/coverart': typeof CoverartRoute
   '/drawings': typeof DrawingsRoute
+  '/flyers': typeof FlyersRoute
   '/graphicdesign': typeof GraphicdesignRoute
+  '/logos': typeof LogosRoute
   '/newsletter': typeof NewsletterRoute
   '/originals': typeof OriginalsRoute
   '/paintings': typeof PaintingsRoute
@@ -167,6 +219,10 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/checkout/success': typeof CheckoutSuccessRoute
+  '/cover/$slug': typeof CoverSlugRoute
+  '/drawing/$slug': typeof DrawingSlugRoute
+  '/flyer/$slug': typeof FlyerSlugRoute
+  '/logo/$slug': typeof LogoSlugRoute
   '/original/$slug': typeof OriginalSlugRoute
   '/painting/$slug': typeof PaintingSlugRoute
   '/print/$slug': typeof PrintSlugRoute
@@ -181,8 +237,11 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/coverart': typeof CoverartRoute
   '/drawings': typeof DrawingsRoute
+  '/flyers': typeof FlyersRoute
   '/graphicdesign': typeof GraphicdesignRoute
+  '/logos': typeof LogosRoute
   '/newsletter': typeof NewsletterRoute
   '/originals': typeof OriginalsRoute
   '/paintings': typeof PaintingsRoute
@@ -190,6 +249,10 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/checkout/success': typeof CheckoutSuccessRoute
+  '/cover/$slug': typeof CoverSlugRoute
+  '/drawing/$slug': typeof DrawingSlugRoute
+  '/flyer/$slug': typeof FlyerSlugRoute
+  '/logo/$slug': typeof LogoSlugRoute
   '/original/$slug': typeof OriginalSlugRoute
   '/painting/$slug': typeof PaintingSlugRoute
   '/print/$slug': typeof PrintSlugRoute
@@ -205,8 +268,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/cart'
     | '/contact'
+    | '/coverart'
     | '/drawings'
+    | '/flyers'
     | '/graphicdesign'
+    | '/logos'
     | '/newsletter'
     | '/originals'
     | '/paintings'
@@ -214,6 +280,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/api/checkout'
     | '/checkout/success'
+    | '/cover/$slug'
+    | '/drawing/$slug'
+    | '/flyer/$slug'
+    | '/logo/$slug'
     | '/original/$slug'
     | '/painting/$slug'
     | '/print/$slug'
@@ -227,8 +297,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/cart'
     | '/contact'
+    | '/coverart'
     | '/drawings'
+    | '/flyers'
     | '/graphicdesign'
+    | '/logos'
     | '/newsletter'
     | '/originals'
     | '/paintings'
@@ -236,6 +309,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/api/checkout'
     | '/checkout/success'
+    | '/cover/$slug'
+    | '/drawing/$slug'
+    | '/flyer/$slug'
+    | '/logo/$slug'
     | '/original/$slug'
     | '/painting/$slug'
     | '/print/$slug'
@@ -249,8 +326,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/cart'
     | '/contact'
+    | '/coverart'
     | '/drawings'
+    | '/flyers'
     | '/graphicdesign'
+    | '/logos'
     | '/newsletter'
     | '/originals'
     | '/paintings'
@@ -258,6 +338,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/api/checkout'
     | '/checkout/success'
+    | '/cover/$slug'
+    | '/drawing/$slug'
+    | '/flyer/$slug'
+    | '/logo/$slug'
     | '/original/$slug'
     | '/painting/$slug'
     | '/print/$slug'
@@ -272,8 +356,11 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
+  CoverartRoute: typeof CoverartRoute
   DrawingsRoute: typeof DrawingsRoute
+  FlyersRoute: typeof FlyersRoute
   GraphicdesignRoute: typeof GraphicdesignRoute
+  LogosRoute: typeof LogosRoute
   NewsletterRoute: typeof NewsletterRoute
   OriginalsRoute: typeof OriginalsRoute
   PaintingsRoute: typeof PaintingsRoute
@@ -281,6 +368,10 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
+  CoverSlugRoute: typeof CoverSlugRoute
+  DrawingSlugRoute: typeof DrawingSlugRoute
+  FlyerSlugRoute: typeof FlyerSlugRoute
+  LogoSlugRoute: typeof LogoSlugRoute
   OriginalSlugRoute: typeof OriginalSlugRoute
   PaintingSlugRoute: typeof PaintingSlugRoute
   PrintSlugRoute: typeof PrintSlugRoute
@@ -320,6 +411,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/coverart': {
+      id: '/coverart'
+      path: '/coverart'
+      fullPath: '/coverart'
+      preLoaderRoute: typeof CoverartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/drawings': {
       id: '/drawings'
       path: '/drawings'
@@ -327,11 +425,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DrawingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flyers': {
+      id: '/flyers'
+      path: '/flyers'
+      fullPath: '/flyers'
+      preLoaderRoute: typeof FlyersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/graphicdesign': {
       id: '/graphicdesign'
       path: '/graphicdesign'
       fullPath: '/graphicdesign'
       preLoaderRoute: typeof GraphicdesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logos': {
+      id: '/logos'
+      path: '/logos'
+      fullPath: '/logos'
+      preLoaderRoute: typeof LogosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/newsletter': {
@@ -381,6 +493,34 @@ declare module '@tanstack/react-router' {
       path: '/checkout/success'
       fullPath: '/checkout/success'
       preLoaderRoute: typeof CheckoutSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cover/$slug': {
+      id: '/cover/$slug'
+      path: '/cover/$slug'
+      fullPath: '/cover/$slug'
+      preLoaderRoute: typeof CoverSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/drawing/$slug': {
+      id: '/drawing/$slug'
+      path: '/drawing/$slug'
+      fullPath: '/drawing/$slug'
+      preLoaderRoute: typeof DrawingSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flyer/$slug': {
+      id: '/flyer/$slug'
+      path: '/flyer/$slug'
+      fullPath: '/flyer/$slug'
+      preLoaderRoute: typeof FlyerSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logo/$slug': {
+      id: '/logo/$slug'
+      path: '/logo/$slug'
+      fullPath: '/logo/$slug'
+      preLoaderRoute: typeof LogoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/original/$slug': {
@@ -440,8 +580,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
+  CoverartRoute: CoverartRoute,
   DrawingsRoute: DrawingsRoute,
+  FlyersRoute: FlyersRoute,
   GraphicdesignRoute: GraphicdesignRoute,
+  LogosRoute: LogosRoute,
   NewsletterRoute: NewsletterRoute,
   OriginalsRoute: OriginalsRoute,
   PaintingsRoute: PaintingsRoute,
@@ -449,6 +592,10 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
+  CoverSlugRoute: CoverSlugRoute,
+  DrawingSlugRoute: DrawingSlugRoute,
+  FlyerSlugRoute: FlyerSlugRoute,
+  LogoSlugRoute: LogoSlugRoute,
   OriginalSlugRoute: OriginalSlugRoute,
   PaintingSlugRoute: PaintingSlugRoute,
   PrintSlugRoute: PrintSlugRoute,

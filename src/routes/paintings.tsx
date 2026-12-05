@@ -21,7 +21,7 @@ function RouteComponent() {
     <p className='text-lg font-light lg:text-xl opacity-60 mb-5'>(almost) Everything I've ever painted.</p>
 
     <hr/>
-    <Gallery paintings = {paintings}/>
+    <Gallery title = "painting" paintings = {paintings}/>
 
 </div>
     

@@ -1,4 +1,3 @@
-import {products} from '@/siteinfo/products'
 import { Link } from '@tanstack/react-router'
 
 export interface Painting {
@@ -18,9 +17,11 @@ export interface Painting {
 
 interface GalleryProps {
     paintings: Painting[];
+    title?: string;
+
     }
  
-export const Gallery = ({paintings} : GalleryProps)  =>{
+export const Gallery = ({title, paintings} : GalleryProps)  =>{
 
     
     return(
@@ -31,11 +32,11 @@ export const Gallery = ({paintings} : GalleryProps)  =>{
         {paintings.map((painting, i) => {
                 return(
                     <div className='lg:hover:-translate-y-2 lg:hover:brightness-80 duration-300 ease-in-out'>
-                    <Link to = { `/painting/${painting.slug}`}>
+                    <Link to = { `/${title}/${painting.slug}`}>
                 
                 <div className = " pb-5  w-full " >
                 
-                <img draggable = {false} className = "rounded-lg shadow-lg" src = {painting.thumbnail}></img>
+                <img draggable = {false} className = {`rounded-lg ${title == "logo" ? "" : "shadow-lg"}`} src = {painting.thumbnail}></img>
                 
                 </div>
                 </Link>

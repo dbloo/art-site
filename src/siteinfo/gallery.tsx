@@ -596,6 +596,41 @@ export const items = {
 
         },
 
+        {
+            id: 31,
+            name: "I Think I Think Too Much",
+            slug: "think-too-much",
+            series: "",
+            medium: "Acrylic on canvas",
+            size: "17 x 16 inches",
+            images: ["/assets/products/think-large.webp"],
+            thumbnail: "/assets/products/think-thumbnail.webp",
+            description: "",
+            year: "2026",
+            forSale: false,
+            isSeries: true,
+
+
+        },
+
+         {
+            id: 31,
+            name: "Unplugged",
+            slug: "unplugged",
+            series: "",
+            medium: "Acrylic on canvas",
+            size: "17 x 16 inches",
+            images: ["/assets/products/unplugged-large.webp"],
+            thumbnail: "/assets/products/unplugged-thumbnail.webp",
+            description: "",
+            year: "2026",
+            forSale: false,
+            isSeries: true,
+
+
+        },
+
+
         
 
     
