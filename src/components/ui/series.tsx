@@ -70,19 +70,19 @@ export function Series ({slug}: SeriesParams) {
     
 
     return (
-        <div className={`w-full mask-b-from-90% pb-50  ${seriesData?.background}`}>
+        <div className={`w-full mask-b-from-90% pb-50  ${series?.background}`}>
         <div className="pt-10 overflow-clip w-screen text-center justify-center items-center relative lg:w-full bg-black h-auto lg:h-screen  ">
-              <video className='w-screen 'autoPlay loop muted playsInline src = {seriesData?.banner}></video>
+              <video className='w-screen 'autoPlay loop muted playsInline src = {series?.banner}></video>
               </div>
     <div className = "lg:px-60 p-5">
-        <div className={` items-center justify-center mt-20 ${seriesData?.background} rounded-2xl flex flex-col gap-30`}>
-            <p className=" text-2xl lg:text-3xl font-light text-center">{seriesData?.description}</p>
+        <div className={` items-center justify-center mt-20 ${series?.background} rounded-2xl flex flex-col gap-30`}>
+            <p className=" text-2xl lg:text-3xl font-light text-center">{series?.description}</p>
             <hr className="border-lightshow-accent lg:mx-50"/>
             <Card 
             title = "The Circus"
-            image = {seriesData?.images[5]}
-            seriesData={seriesData}
-            background = {seriesData?.background2}
+            image = {series?.images[4]}
+            seriesData={series}
+            background = {series?.background2}
             direction = "left"
             className = "w-screen p-5 lg:p-60 text-white"
             description = "Historically, circuses have always served as a pseudo-safe-haven for communities that live on the fringes of society. Typically neurodivergent people, transgender people, and people with deformities were desired extensively by the industry, and were oftentimes marketed in ways that exaggerated or sometimes fabricated their quirks. To many, the fame and starlight, coupled with what seemed like a meaningful place in society felt intuitive, but eventually became rotten, as many realized that they were being exploited and commodified. The freakshow is the epitome of this experience, where managers mainly targeted disabled children and people of color in an effort to dehumanize them for spectacle, and often facilitating a great deal of neglect and abuse."
