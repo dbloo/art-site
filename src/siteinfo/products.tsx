@@ -1,6 +1,6 @@
 
-export const sellingPrints = ["Sundown", "Moore", "What if not! Complete??", "SRII", "Heelflip", "Horizon", "Mr.Crystal", "After You", "Foreign Rhymes with Orange", "Flatground", "Unplugged", "Cartillage"]
-export const sellingOriginals = ["Big Top", "After You", "Mr. Crystal", "Horizon", "Adequate Natural", "Catch and Release", "Sundown", "Heavy", "Show Your Face", "Unplugged"]
+export const sellingPrints = [ "Moore", "What if not! Complete??", "SRII", "Heelflip", "Horizon", "Mr.Crystal", "Foreign Rhymes with Orange",  "Unplugged", "Cartillage"]
+export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII"]
 
 
 export const products = {
@@ -406,7 +406,7 @@ export const products = {
             slug: "heavy",
             medium: "Acrylic paint and marker on canvas",
             size: "12 x 12 inches",
-            price: 800,
+            price: 500,
             images: ["/assets/products/heavy-large.webp",],
             productImage: "/assets/products/heavy.JPG",
             thumbnail:["/assets/products/heavy-thumbnail.webp"],
@@ -430,13 +430,29 @@ export const products = {
 
         },
 
+
+        {
+            id: 6,
+            name: "Unplugged",
+            slug: "unplugged",
+            medium: "Acrylic paint and marker on canvas",
+            size: "11 x 14 inches",
+            price: 500,
+            images: ["/assets/products/unplugged-large.webp",],
+            productImage: "/assets/products/unplugged.jpg",
+            thumbnail:["/assets/products/unplugged-thumbnail.webp", ],
+            description: "Signed by the artist. Does not come stretched or framed.",
+            year: "2021"
+
+        },
+
         {
             id: 6,
             name: "Heel Flip",
             slug: "heel-flip",
             medium: "Acrylic paint and marker on canvas",
-            size: "19 x 17 inches",
-            price: 400,
+            size: "15 x 16 inches",
+            price: 500,
             images: ["/assets/products/heelflip-large.webp",],
             productImage: "/assets/products/heelflip.jpg",
             thumbnail:["/assets/products/heelflip-thumbnail.webp", ],
@@ -447,14 +463,14 @@ export const products = {
 
         {
             id: 6,
-            name: "Unplugged",
-            slug: "unplugged",
+            name: "SRII",
+            slug: "srii",
             medium: "Acrylic paint and marker on canvas",
-            size: "11 x 14 inches",
-            price: 700,
-            images: ["/assets/products/unplugged-large.webp",],
-            productImage: "/assets/products/unplugged.jpg",
-            thumbnail:["/assets/products/unplugged-thumbnail.webp", ],
+            size: "38 x 38 inches",
+            price: 800,
+            images: ["/assets/products/SRII-large.webp",],
+            productImage: "/assets/products/SRII.jpg",
+            thumbnail:["/assets/products/SRII-thumbnail.webp", ],
             description: "Signed by the artist. Does not come stretched or framed.",
             year: "2021"
 
