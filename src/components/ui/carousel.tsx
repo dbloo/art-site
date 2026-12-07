@@ -64,7 +64,7 @@ export function SlidingCarousel({ prints, autoScrollInterval = 2000 }: CarouselP
           >
             <img
             draggable = {false}
-              className="rounded-xl w-50 lg:w-100 shadow-lg"
+              className="rise-in rounded-xl w-50 lg:w-100 shadow-lg"
               src={product.images[0]}
               alt={product.slug}
             />
@@ -160,7 +160,7 @@ export function GalleryCarousel({ images }: CarouselProps) {
         <img
           onClick={() => setIsOpen(true)}
           draggable={false}
-          className='cursor-pointer hover:-translate-y-0.5 transition-all rounded-xl w-full lg:w-200 shadow-lg'
+          className='cursor-pointer rise-in hover:-translate-y-0.5 transition-all rounded-xl w-full lg:w-200 shadow-lg'
           src={images[activeIndex]}
         />
       </div>

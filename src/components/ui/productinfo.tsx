@@ -114,7 +114,7 @@ const fmt = (n: number) =>
                 <GalleryCarousel images = {product ? product?.images : []}></GalleryCarousel>
       
             <div className = "lg:ml-10 flex flex-col gap-5 text-left">
-                <h1 className='text-4xl text-center lg:text-6xl  lg:text-left font-bold mt-5'>{product?.name}</h1>
+                <h1 className='text-4xl text-center rise-in lg:text-6xl  lg:text-left font-bold mt-5'>{product?.name}</h1>
                 <p className='opacity-60 font-light'>Printed onto acid-free archival paper via a high-resolution digital ink-jet that offers unrivaled UV resistance and color depth.</p>
                 {product?.description && <p>{product.description}</p>}
 
@@ -275,7 +275,7 @@ export function ProductInfoOriginals ({slug} : {slug: string}) {
                 <GalleryCarousel images = {product ? product?.images : []}></GalleryCarousel>
       
             <div className = "lg:ml-10 flex flex-col gap-5 text-left w-full">
-                <h1 className={`text-4xl text-center lg:text-6xl  lg:text-left font-bold mt-5 w-full break-all ${getTitleClass(product.name)} `}>{product?.name}</h1>
+                <h1 className={`text-4xl text-center lg:text-6xl  rise-in lg:text-left font-bold mt-5 w-full break-all ${getTitleClass(product.name)} `}>{product?.name}</h1>
                 <p className='opacity-60 font-light w-full lg:w-150'>[{product?.year} |  {product?.size} | {product?.medium}] </p>
 
                                     <p>{product?.description}</p>
@@ -284,7 +284,7 @@ export function ProductInfoOriginals ({slug} : {slug: string}) {
 
             <hr className=' w-full border-black/30 mb-5'/>
 
-                <div className = "flex flex-row items-center text-center gap-5 mr-10 justify-center">
+                <div className = "rise-in flex flex-row items-center text-center gap-5 mr-10 justify-center">
                 {isOnSale && <p className = "lg:text-5xl text-3xl  line-through decoration-2 lg:decoration-3 opacity-30 font-light mt-10 mb-10 text-center">${price?.toLocaleString()}</p>}
                 <p className='lg:text-6xl text-4xl  lg:font-light mt-10 mb-10 text-center'>${isOnSale ? discountPrice.toLocaleString() : price ?? price.toLocaleString()}</p>
                 </div>
@@ -336,7 +336,7 @@ export function ItemInfoPaintings ({slug} : {slug:string}){
                 <GalleryCarousel images = {painting ? painting?.images : []}></GalleryCarousel>
       
             <div className = "lg:ml-10 flex flex-col gap-5 text-left w-full">
-                <h1 className={`text-4xl text-center lg:text-6xl  lg:text-left font-bold mt-5 w-full break-all ${getTitleClass(painting?.name)} `}>{painting?.name}</h1>
+                <h1 className={`text-4xl text-center lg:text-6xl  rise-in lg:text-left font-bold mt-5 w-full break-all ${getTitleClass(painting?.name)} `}>{painting?.name}</h1>
 
                 <div className='flex flex-col gap-1'>
                 <p className='opacity-80 font-light w-full lg:w-150'><strong>Year: </strong>{painting?.year} </p>
