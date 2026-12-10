@@ -34,7 +34,7 @@ const Card = ({title, images} : {title: string, images: string[] }) => {
     return () => clearInterval(interval)
   }, [images.length])
   return (
-    <div className='h-full cursor-pointer lg:h-100 flex pb-10 flex-col items-center justify-center gap-5'>
+    <div className='h-full cursor-pointer lg:h-100 w-full flex   pb-10   flex-col items-center justify-center gap-5'>
       <Link to ={`/${title.trim().trim().replace(/\s+/g, " ").toLowerCase()}`}>
       <div className='relative w-full h-100 lg:h-120 flex text-white hover:text-[#FAD305] transition-all hover:-translate-y-1  ease-in-out  text-center items-center justify-center'>
       <div className='grid  grid-cols-3 w-100 lg:grid-cols-3 gap-5 '>
@@ -86,7 +86,7 @@ function RouteComponent() {
   return (
   
   
-  <div className ='rise-in  items-center justify-center  gap-5 px-5 pt-30 lg:p-60   w-screen h-auto '>
+  <div className ='rise-in  items-center justify-center  gap-5 px-10 pt-30 lg:p-60   w-full h-auto '>
 
     <h1 className = "lg:text-6xl text-5xl font-black">Graphic Design</h1>
 

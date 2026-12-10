@@ -133,7 +133,7 @@ const fmt = (n: number) =>
 
                 <div className={`${product?.timedRelease.to.getTime()  > new Date().getTime() ? "mt-5": ""}`}><GalleryCarousel images = {product ? product?.images : []}></GalleryCarousel></div>
 
-                {product?.timedRelease.to.getTime()  > new Date().getTime() && <div className=''><Timer className = "p-5 items-center justify-center -z-10 text-2xl  absolute left-0 text-center w-full top-0 rounded-none" from = {product.timedRelease.from} to = {product.timedRelease.to}/></div>}
+                {product?.timedRelease.to.getTime()  > new Date().getTime() && <div className=''><Timer className = "p-5 items-center justify-center -z-10 text-xl lg:text-2xl  absolute left-0 text-center w-full top-0 rounded-none" from = {product.timedRelease.from} to = {product.timedRelease.to}/></div>}
       
             <div className = "lg:ml-10 flex flex-col gap-5 text-left">
                 <h1 className='text-4xl text-center rise-in lg:text-6xl  lg:text-left font-bold mt-5'>{product?.name}</h1>
