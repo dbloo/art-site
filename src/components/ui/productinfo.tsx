@@ -15,6 +15,7 @@ import {isOnSale, SALE} from './sale'
 import { applySale } from './sale'
 import {Timer} from './limitedrelease'
 import { NotFound } from './notfound'
+import { BellDot } from 'lucide-react'
 
 
 
@@ -165,7 +166,7 @@ const fmt = (n: number) =>
                 <QuantitySelector disabled = {isLoading || !selling} setQuantity ={setQuantity} quantity={quantity}/>
                 </div>
 
-                { selling && <div className={`}rise-in flex flex-row items-center text-center gap-5 ${discounted ?? "mr-10"} justify-center`}>
+                { selling ? (<div className={`}rise-in flex flex-row items-center text-center gap-5 ${discounted ?? "mr-10"} justify-center`}>
                 {discounted && (
                     <p className="lg:text-5xl text-3xl line-through decoration-2 lg:decoration-3 opacity-30 font-light mt-10 mb-10 text-center">
                     ${fmt(fullTotal)}
@@ -174,7 +175,7 @@ const fmt = (n: number) =>
                 <p className="lg:text-6xl text-4xl lg:font-light mt-10 mb-10 text-center">
                     ${fmt(total)}
                 </p>
-                </div>}
+                </div>):(<div className = "my-10 flex gap-5 flex-row w-full items-center justify-center"><Link to = "#newsletter"><div className = "hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 flex flex-row  gap-5 border border-black/10 rounded-full  pr-5 items-center shadow-lg"><span className="bg-[#FAD305] shadow-lg border-2 cursor-pointer hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 border-black flex  size-8 items-center justify-center rounded-full "><BellDot size = {18} className = ""/></span><p className = "lg:text-lg text-xs ">Notify me when this item is available.</p></div></Link></div>)}
 
                 <div className=' relative w-full flex flex-col'>
                 <StyledButton disabled = {isLoading || !selling} onClick = {selling ? handleAddToCart : ()=>{}} color = " bg-[#FAD305]" className = {` ${selling ? "cursor-pointer" : "cursor-not-allowed"} border-black border w-full `}>{isLoading ? "Adding to your cart..." : !selling ? "Sorry this item currently isnt for sale." : "Add to your cart"}</StyledButton>

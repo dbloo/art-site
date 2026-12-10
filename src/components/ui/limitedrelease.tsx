@@ -2,6 +2,7 @@ import {isOnSale, SALE} from "./sale";
 import {Link} from "@tanstack/react-router"
 import {products} from "#/siteinfo/products"
 import React, {useEffect, useState, useRef} from "react";
+import { BellDot } from "lucide-react";
 
 type Item = {
     id: number;
@@ -62,7 +63,7 @@ function formatTime () {
       }
   
       if (hours > 1) {
-        return `Available in ${pad(hours)}h :${pad(minutes)}m :${pad(seconds)}s`;
+        return `Available in ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
       }
   
       if (hours === 1) {
@@ -79,12 +80,12 @@ function formatTime () {
 
       if (seconds > 1) { 
 
-        return `Available in ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+        return `Available in ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s `;
 
       }
   
       if (seconds === 1) {
-        return `Opening..`;
+        return `Opening...`;
       }
 
 
@@ -161,7 +162,12 @@ export const TimedRelease = ({className, children, item, from, to}: TimedRelease
 
 
     return (
-        <div className='pb-10 relative '><Link to = {`/print/${print?.slug}`}><div style={{backgroundImage: `url(${print?.thumbnail})`}} className = "shadow-lg hover:-translate-y-1 hover:brightness-70 transition-all ease-in-out  bg-cover bg-center rounded-2xl w-full h-120 lg:h-120">
+        <div className='pb-10 relative '>
+            
+                       <div className = "absolute w-full flex justify-end p-5"> <Link to = "#newsletter"><div className = "shadow-lg items-center border border-black bg-white  rounded-full pr-3 flex flex-row gap-2 text-sm "><span className="bg-[#FAD305] shadow-lg border-2 cursor-pointer hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 border-black flex  size-8 items-center justify-center rounded-full "><BellDot size = {18} className = ""/></span><p className = "">Notify me</p></div></Link></div> 
+
+            
+            <Link to = {`/print/${print?.slug}`}><div style={{backgroundImage: `url(${print?.thumbnail})`}} className = "shadow-lg hover:-translate-y-1 hover:brightness-70 transition-all ease-in-out  bg-cover bg-center rounded-2xl w-full h-120 lg:h-120">
 
             <Timer children = {children} className = {className} from = {fromDate} to = {toDate} />
 

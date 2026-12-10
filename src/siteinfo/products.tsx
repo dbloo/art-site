@@ -351,8 +351,8 @@ export const products = {
             year: "2026",
             timedRelease: {
                 set: true,
-                from: new Date(2026, 11, 11, 22, 22),
-                to: new Date(2026, 11, 17, 21, 35),
+                from: new Date(2026, 11, 11, 12, 0),
+                to: new Date(2026, 11, 17, 24, 0),
             },
             
 
