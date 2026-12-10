@@ -2,6 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { products, sellingPrints } from '#/siteinfo/products'
 import { EmailCapture } from '#/components/ui/emailCapture'
 import { isOnSale, SALE } from '#/components/ui/sale'
+import {TimedRelease} from '#/components/ui/limitedrelease'
+import { Clock } from 'lucide-react'
 
 export const Route = createFileRoute('/prints')({
   component: RouteComponent,
@@ -10,7 +12,7 @@ export const Route = createFileRoute('/prints')({
 function RouteComponent() {
 
   const notForSale = false;
-  const prints = products.prints.filter((p)=>  sellingPrints.includes(p.name))
+  const prints = products.prints.filter((p)=>  sellingPrints.includes(p.name) || p.timedRelease.set == true)
 
   if (notForSale) {
       return (<div className='rise-in items-center justify-center flex flex-col  gap-5 px-5 pt-40 lg:py-60 text-center  w-screen h-1/2 '>
@@ -38,10 +40,20 @@ function RouteComponent() {
                 </div>
 
 <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
-        {prints.reverse().map((print, e) => 
+        {prints.reverse().map((print, e) => {
+          
+
+          if(print.timedRelease.to.getTime()  < new Date().getTime() && print.timedRelease.set ==true ){print.timedRelease.set = false}
+          return(
+        
+        
         <>
         
-        <div className='pb-10 relative '><Link to = {`/print/${print.slug}`}><div style={{backgroundImage: `url(${print.thumbnail})`}} className = "shadow-lg  hover:-translate-y-1 hover:brightness-70 transition-all ease-in-out  bg-cover bg-center rounded-2xl w-full h-100 lg:h-120"></div>
+    
+        {print.timedRelease.set ?   
+        (<TimedRelease className = " rounded-2xl flex justify-end  p-5" from = {print.timedRelease.from} to = {print.timedRelease.to} item = {print.name}><Clock size= {15}/></TimedRelease>):(<>
+
+        <div className='pb-10 relative h-full '><Link className = "h-full" to = {`/print/${print.slug}`}><div style={{backgroundImage: `url(${print.thumbnail})`}} className = "shadow-lg  hover:-translate-y-1 hover:brightness-70 transition-all ease-in-out  bg-cover bg-center rounded-2xl w-full h-100 lg:h-120"></div>
         <h1 className='text-3xl lg:text-left text-center mt-5 mb-5'>{print.name}</h1>
         <div className = "flex flex-row justify-between w-full">
           <div className = "flex flex-row items-center text-center gap-3 mr-10 justify-center">
@@ -49,8 +61,10 @@ function RouteComponent() {
                 <p className={`lg:text-2xl text-xl ${isOnSale ? " bg-[#FAD305]": ""}  lg:font-BOLD mt-10 mb-10 text-center`}>${( isOnSale ? (print.prints[0].price - (print.prints[0].price * SALE.percentOff /100 )) : print.prints[0].price).toLocaleString()}</p>
                 </div></div></Link>
           </div>
+          </>)}
 
         </>
+        )}
         
         
         

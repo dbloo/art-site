@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { StyledButton } from '../components/ui/button'
-import { products } from '../siteinfo/products'
+import { products, sellingPrints } from '../siteinfo/products'
 import { SlidingCarousel } from '#/components/ui/carousel'
 import {ArrowRight} from "lucide-react"
 
@@ -96,7 +96,7 @@ function Home() {
           </Link>
         </div>
 
-        <SlidingCarousel prints={products.prints} />
+        <SlidingCarousel prints={products.prints.filter((p)=>  sellingPrints.includes(p.name) || p.timedRelease.set == true)} />
 
         <div className="mt-8 lg:hidden">
           <StyledButton

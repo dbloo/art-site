@@ -1,6 +1,8 @@
 
-export const sellingPrints = [ "Moore", "What if not! Complete??", "SRII", "Heelflip", "Horizon", "Mr.Crystal", "Foreign Rhymes with Orange",  "Unplugged", "Cartillage"]
+export const sellingPrints = ["Proto", "SRII", "Heelflip", "Unplugged"]
 export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII"]
+
+const from = new Date ('2026-12-07T00:00:00-05:00')
 
 
 export const products = {
@@ -23,8 +25,12 @@ export const products = {
             productImage: "/assets/products/sundown.jpg",
             thumbnail:["/assets/products/sundown-thumbnail.webp"],
             description: "",
-            year: "2026"
-
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
+            year: "2026",
 
         },
 
@@ -45,10 +51,18 @@ export const products = {
             productImage: "/assets/products/foreign.jpg",
             thumbnail:["/assets/products/foreign-thumbnail.webp"],
             description: "*20% of the proceeds from this piece get donated to the Florida Immigrant Coalition (FLIC).",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
+            
 
 
         },
+
+      
 
         {
             id: 4,
@@ -67,7 +81,12 @@ export const products = {
             productImage: "/assets/products/heelflip.jpg",
             thumbnail:["/assets/products/heelflip-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
 
 
         },
@@ -89,7 +108,12 @@ export const products = {
             productImage: "/assets/products/whatifnot.jpg",
             thumbnail:["/assets/products/whatifnot-thumbnail.webp" ],
             description: "",
-            year: "2024"
+            year: "2024",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
 
 
         },
@@ -110,7 +134,12 @@ export const products = {
             productImage: "/assets/products/moore.JPG",
             thumbnail:["/assets/products/moore-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
 
 
         },
@@ -131,7 +160,12 @@ export const products = {
             productImage: "/assets/products/SRII.jpg",
             thumbnail:["/assets/products/SRII-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date('2026-12-07T00:00:00-05:00'),
+                to: new Date(''),
+            },
 
 
         },
@@ -152,10 +186,19 @@ export const products = {
             productImage: "/assets/products/horizon.jpg",
             thumbnail:["/assets/products/horizon-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
 
 
         },
+
+    
+
+        
 
         {
             id: 8,
@@ -173,7 +216,12 @@ export const products = {
             productImage: "/assets/products/crystal.jpg",
             thumbnail:["/assets/products/crystal-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(2026, 11, 7, 21, 19),
+                to: new Date(2026, 11, 7, 21, 35),
+            },
 
 
         },
@@ -194,7 +242,12 @@ export const products = {
             productImage: "/assets/products/afteryou.jpg",
             thumbnail:["/assets/products/afteryou-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
 
 
         },
@@ -215,7 +268,12 @@ export const products = {
             productImage: "/assets/products/flatground.jpg",
             thumbnail:["/assets/products/flatground-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
 
 
         },
@@ -236,7 +294,12 @@ export const products = {
             productImage: "/assets/products/unplugged.jpg",
             thumbnail:["/assets/products/unplugged-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
 
 
         },
@@ -257,7 +320,41 @@ export const products = {
             productImage: "/assets/products/cartillage.jpg",
             thumbnail:["/assets/products/cartillage-thumbnail.webp"],
             description: "",
-            year: "2026"
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
+
+
+        },
+
+          {
+            id: 4,
+            name: "Proto",
+            slug: "proto",
+            medium: "Acrylic paint and marker on canvas",
+            size: "25 x 28 inches",
+            price: 250,
+            prints: [
+               {sizes: "8 x 10 in.", price: 50},
+                {sizes: "11 x 14 in.", price: 95},
+                {sizes: "20 x 24 in.", price: 150},
+                {sizes: "24 x 36 in.", price: 210},
+                
+            ],
+            images: ["/assets/products/proto-large.webp"],
+            productImage: "/assets/products/proto.jpg",
+            thumbnail:["/assets/products/proto-thumbnail.webp"],
+            description: "",
+            year: "2026",
+            timedRelease: {
+                set: true,
+                from: new Date(2026, 11, 11, 22, 22),
+                to: new Date(2026, 11, 17, 21, 35),
+            },
+            
 
 
         },

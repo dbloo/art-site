@@ -16,7 +16,6 @@ export const getStock = createServerFn({ method: 'GET' })
         .where(eq(originalsStock.name, name))
         .limit(1)
 
-      console.log('getStock', { name, row })
 
       return row?.stock ?? null
     } catch (error) {

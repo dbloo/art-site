@@ -630,6 +630,23 @@ export const items = {
 
         },
 
+        {
+            id: 31,
+            name: "Proto",
+            slug: "proto",
+            series: "",
+            medium: "Acrylic on unstretched canvas",
+            size: "6 x 5 feet",
+            images: ["/assets/products/proto-large.webp"],
+            thumbnail: "/assets/products/proto-thumbnail.webp",
+            description: "",
+            year: "2026",
+            forSale: false,
+            isSeries: true,
+
+
+        },
+
 
         
 

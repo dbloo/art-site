@@ -10,6 +10,7 @@ import { Field, FieldError } from '@/components/ui/field'
 import { z } from 'zod'
 import { useState } from 'react'
 import { submitCouponCode } from '#/serverFunctions/coupon'
+import {Timer} from './limitedrelease'
 
 
 
@@ -138,6 +139,7 @@ export function Cart () {
                         <p className='opacity-40 text-xs font-light '>Item:</p>
 
                    <Link to ={`/print/${item.slug}`}><img onContextMenu={(e) => e.preventDefault()} draggable = {false} className = " hover:-translate-y-1 duration-300 transition-all rounded-lg shadow-md w-20 " src = {item.image}></img></Link>
+                   
 
                                            <h1 className='text-sm opacity-50 font-medium text-center items-center'>{item.name}</h1>
 

@@ -18,6 +18,7 @@ export interface CartItem {
   slug: string; 
   inStock?: boolean;
   productImage?: string;
+  isTimed?:boolean;
 }
 
 interface CartContextType {

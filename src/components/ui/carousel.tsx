@@ -56,7 +56,7 @@ export function SlidingCarousel({ prints, autoScrollInterval = 2000 }: CarouselP
         ref={scrollRef}
         className="w-full rise-in items-center  overflow-x-scroll scrollbar-none lg:w-full flex flex-row gap-5 lg:p-8 p-5 border border-black rounded-2xl snap-x snap-mandatory"
       >
-        {prints.map((product, i) => (
+        {prints.reverse().map((product, i) => (
           <Link
             key={product.slug}
             to={`/print/${product.slug}`}
@@ -74,7 +74,7 @@ export function SlidingCarousel({ prints, autoScrollInterval = 2000 }: CarouselP
 
       {/* Pagination dots */}
       <div className="lg:hidden flex flex-row justify-center gap-2 mt-4">
-        {prints.map((_, i) => (
+        {prints.reverse().map((_, i) => (
           <button
             key={i}
             onClick={() => setActiveIndex(i)}
