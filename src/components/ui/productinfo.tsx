@@ -436,7 +436,7 @@ export function ItemInfo ({list, slug} : {list?: Item[], slug:string}){
                 <GalleryCarousel images = {asset ? asset?.images : []}></GalleryCarousel>
       
             <div className = "lg:ml-10 flex flex-col gap-5 text-left w-full">
-                <h1 className={`text-4xl text-center lg:text-6xl  lg:text-left font-bold mt-5 w-full break-all ${getTitleClass(flyer?.name)} `}>{flyer?.name}</h1>
+                <h1 className={`text-4xl text-center lg:text-6xl  lg:text-left font-bold mt-5 w-full break-all ${getTitleClass(asset?.name)} `}>{asset?.name}</h1>
 
                 <div className='flex flex-col gap-1'>
                 <p className='opacity-80 font-light w-full lg:w-150'><strong>Year: </strong>{asset?.year ?? ""} </p>
