@@ -164,25 +164,45 @@ export const TimedRelease = ({className, children, item, from, to}: TimedRelease
     return (
         <div className='pb-10 relative '>
             
-                       <div className = "absolute w-full flex justify-end p-5"> <Link to = "#newsletter"><div className = "shadow-lg items-center border border-black bg-white  rounded-full pr-3 flex flex-row gap-2 text-sm "><span className="bg-[#FAD305] shadow-lg border-2 cursor-pointer hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 border-black flex  size-8 items-center justify-center rounded-full "><BellDot size = {18} className = ""/></span><p className = "">Notify me</p></div></Link></div> 
+                       {fromDate.getTime() > currentDate.getTime() && <div className = "absolute w-full flex justify-end p-5"> <Link to = "#newsletter"><div className = "shadow-lg items-center border border-black bg-white  rounded-full pr-3 flex flex-row gap-2 text-sm "><span className="bg-[#FAD305] shadow-lg border-2 cursor-pointer hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 border-black flex  size-8 items-center justify-center rounded-full "><BellDot size = {18} className = ""/></span><p className = "">Notify me</p></div></Link></div> }
 
             
-            <Link to = {`/print/${print?.slug}`}><div style={{backgroundImage: `url(${print?.thumbnail})`}} className = "shadow-lg hover:-translate-y-1 hover:brightness-70 transition-all ease-in-out  bg-cover bg-center rounded-2xl w-full h-120 lg:h-120">
+                                    <Link className="block" to={`/print/${print?.slug}`}>
+                        <div className="group relative isolate z-0 hover:z-10 w-full h-120 hover:-translate-y-1 transition-transform ease-in-out">
+                            <div className="spin-glow absolute inset-0 -z-10" />
 
-            <Timer children = {children} className = {className} from = {fromDate} to = {toDate} />
+                            <div
+                            style={{ backgroundImage: `url(${print?.thumbnail})` }}
+                            className="absolute inset-0 bg-cover bg-center rounded-2xl shadow-lg group-hover:brightness-70 transition-all ease-in-out"
+                            />
 
-            
-        </div>
-                <h1 className='text-3xl lg:text-left text-center mt-5 mb-5'>{print?.name}</h1>
-                <div className = "flex flex-row justify-between w-full">
-                    {from < currentDate && 
-                  <div className = "flex flex-row items-center text-center gap-3 mr-10 justify-center">
-                        From {isOnSale && <p className = "lg:text-xl text-lg  line-through decoration-2 lg:decoration-2 opacity-30 font-light mt-10 mb-10 text-center">${ (print?.price)}</p>}
-                        <p className={`lg:text-2xl text-xl ${isOnSale ? " bg-[#FAD305]": ""}  lg:font-BOLD mt-10 mb-10 text-center`}>${( isOnSale ? (print?.prints[0].price - (print?.prints[0].price * SALE.percentOff /100 )) : print?.prints[0].price).toLocaleString()}</p>
+                            <div className="absolute inset-0 z-10">
+                            <Timer children={children} className={className} from={fromDate} to={toDate} />
+                            </div>
                         </div>
-                        
-                    }
-                        </div></Link>
+
+                        <h1 className="text-3xl lg:text-left text-center mt-5 mb-5">{print?.name}</h1>
+
+                        <div className="flex flex-row justify-between w-full">
+                            {from < currentDate && (
+                            <div className="flex flex-row items-center text-center gap-3 mr-10 justify-center">
+                                From{" "}
+                                {isOnSale && (
+                                <p className="lg:text-xl text-lg line-through decoration-2 opacity-30 font-light mt-10 mb-10 text-center">
+                                    ${print?.price}
+                                </p>
+                                )}
+                                <p className={`lg:text-2xl text-xl ${isOnSale ? "bg-[#FAD305]" : ""} lg:font-bold mt-10 mb-10 text-center`}>
+                                $
+                                {(isOnSale
+                                    ? print?.prints[0].price - (print?.prints[0].price * SALE.percentOff) / 100
+                                    : print?.prints[0].price
+                                ).toLocaleString()}
+                                </p>
+                            </div>
+    )}
+  </div>
+</Link>
                   </div>
     )
 }

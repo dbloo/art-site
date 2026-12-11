@@ -132,7 +132,11 @@ const fmt = (n: number) =>
         <div className='   overflow-clip relative w-full gap-5 h-auto lg:h-5/6 flex flex-col lg:flex-row lg:p-8 p-5 border z-1000 bg-white  border-black rounded-2xl'>
 
 
-                <div className={`${product?.timedRelease.to.getTime()  > new Date().getTime() ? "mt-5": ""}`}><GalleryCarousel images = {product ? product?.images : []}></GalleryCarousel></div>
+                <div className={`${product?.timedRelease.to.getTime()  > new Date().getTime() ? "mt-5": ""} relative`}><GalleryCarousel images = {product ? product?.images : []}></GalleryCarousel>
+
+                    <div className={`${product?.timedRelease.to.getTime()  > new Date().getTime() ? "spin-glow": ""}`}></div>
+                
+                </div>
 
                 {product?.timedRelease.to.getTime()  > new Date().getTime() && <div className=''><Timer className = "p-5 items-center justify-center -z-10 text-xl lg:text-2xl  absolute left-0 text-center w-full top-0 rounded-none" from = {product.timedRelease.from} to = {product.timedRelease.to}/></div>}
       
