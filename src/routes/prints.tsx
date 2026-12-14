@@ -54,7 +54,7 @@ function RouteComponent() {
         (<TimedRelease className = "  border-black shadow-lg rounded-2xl lg:mx-7 mx-4 my-50 absolute text-sm w-70  " from = {print.timedRelease.from} to = {print.timedRelease.to} item = {print.name}><Clock size= {15}/></TimedRelease>):(<>
 
         <div className='pb-10 relative h-full '><Link className = "h-full" to = {`/print/${print.slug}`}><div style={{backgroundImage: `url(${print.thumbnail})`}} className = "shadow-lg  hover:-translate-y-1 hover:brightness-70 transition-all ease-in-out  bg-cover bg-center rounded-2xl w-full h-100 lg:h-120"></div>
-        <h1 className='text-3xl lg:text-left text-center mt-5 mb-5'>{print.name}</h1>
+        <h1 className='text-3xl lg:text-left text-center font-bold mt-5 mb-5'>{print.name}</h1>
         <div className = "flex flex-row justify-between w-full">
           <div className = "flex flex-row items-center text-center gap-3 mr-10 justify-center">
                 From {isOnSale && <p className = "lg:text-xl text-lg  line-through decoration-2 lg:decoration-2 opacity-30 font-light mt-10 mb-10 text-center">${ (print.prints[0].price)}</p>}

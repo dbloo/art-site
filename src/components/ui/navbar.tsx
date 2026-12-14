@@ -82,7 +82,7 @@ function DesktopNav({ cartCount }: { cartCount: number }) {
                 <img
                   draggable={false}
                   className="absolute w-25 -bottom-8"
-                  src="/assets/graphics/graphic1.svg"
+                  src="/assets/graphics/graphic1.webp"
                   alt="Home"
                 />
               </Link>
@@ -297,7 +297,7 @@ function MobileNav({ cartCount }: { cartCount: number }) {
       >
         <nav aria-label="Main" className="flex h-full items-center justify-between px-5">
           <Link to="/" aria-label="Home" className={`shrink-0 ${focusRing}`}>
-            <img src="/assets/graphics/graphic1.svg" alt="" draggable={false} className="h-10 w-auto" />
+            <img src="/assets/graphics/graphic1.webp" alt="" draggable={false} className="h-10 w-auto" />
           </Link>
 
           <div className="flex items-center gap-1">

@@ -181,7 +181,8 @@ export const TimedRelease = ({className, children, item, from, to}: TimedRelease
                             </div>
                         </div>
 
-                        <h1 className="text-3xl lg:text-left text-center mt-5 mb-5">{print?.name}</h1>
+                        <h1 className="text-3xl lg:text-left text-center mt-5 font-bold mb-5">{print?.name}</h1>
+                        <p className = "text-black/70 lg:text-left text-center">Available until {to.toDateString()}</p>
 
                         <div className="flex flex-row justify-between w-full">
                             {from < currentDate && (
@@ -192,7 +193,7 @@ export const TimedRelease = ({className, children, item, from, to}: TimedRelease
                                     ${print?.price}
                                 </p>
                                 )}
-                                <p className={`lg:text-2xl text-xl ${isOnSale ? "bg-[#FAD305]" : ""} lg:font-bold mt-10 mb-10 text-center`}>
+                                <p className={`lg:text-2xl text-xl ${isOnSale ? "bg-[#FAD305]" : ""} lg:font-medium mt-10 mb-10 text-center`}>
                                 $
                                 {(isOnSale
                                     ? print?.prints[0].price - (print?.prints[0].price * SALE.percentOff) / 100
