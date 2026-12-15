@@ -52,13 +52,13 @@ function formatAddress(a?: Stripe.Address | null) {
 async function sendOrderEmail(sessionId: string, event: Stripe.Event){
   // The event only holds a summary, so fetch the full session with its items.
   const session = await stripe.checkout.sessions.retrieve(sessionId, {
-    expand: ['line_items'],
+    expand: ['line_items', 'payment_intent'],
   })
 
+  const pi = session.payment_intent as Stripe.PaymentIntent | null
+
   // Newer Stripe API versions move shipping under collected_information.
-  const shipping =
-    (session as any).collected_information?.shipping_details ??
-    (session as any).shipping_details
+  const shipping = pi?.shipping
 
   const customer = session.customer_details
   const items = session.line_items?.data ?? []
@@ -68,20 +68,19 @@ async function sendOrderEmail(sessionId: string, event: Stripe.Event){
     .map(
       (i) => `
       <tr>
-        <td style="padding:8px 0;border-bottom:1px solid #eee">${esc(i.description)}</td>
+        <td style="padding:8px 0;border-bottom:1px solid #eee">${esc(i.description) }</td>
         <td style="padding:8px 0;border-bottom:1px solid #eee;text-align:center">${i.quantity ?? 1}</td>
         <td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right">${money(i.amount_total, session.currency)}</td>
       </tr>`,
     )
     .join('')
 
-  const paymentId =
-    typeof session.payment_intent === 'string' ? session.payment_intent : null
+  const paymentId = pi?.id ?? null
   const base = `https://dashboard.stripe.com/${event.livemode ? '' : 'test/'}payments`
   const dashboardUrl = paymentId ? `${base}/${paymentId}` : base
 
 
-  const html = `
+  const content = `
     <div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;color:#000">
       <h1 style="font-size:28px;margin:0 0 4px">
         <span style="background:#FADE3E;padding:0 6px">New order</span>
@@ -117,6 +116,29 @@ async function sendOrderEmail(sessionId: string, event: Stripe.Event){
       </p>
     </div>`
 
+    const html = `<!DOCTYPE html>
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="color-scheme" content="light only" />
+          <meta name="supported-color-schemes" content="light only" />
+          <style>
+            :root { color-scheme: light only; supported-color-schemes: light only; }
+          </style>
+        </head>
+        <body style="margin:0;padding:0;background-color:#ffffff;" bgcolor="#ffffff">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                bgcolor="#ffffff" style="background-color:#ffffff;">
+            <tr>
+              <td  style="padding:32px 16px;background-color:#ffffff;" bgcolor="#ffffff">
+                ${content}
+              </td>
+            </tr>
+          </table>
+        </body>
+      </html>`
+
   const { error } = await resend.emails.send(
     {
       from: FROM,
@@ -125,7 +147,10 @@ async function sendOrderEmail(sessionId: string, event: Stripe.Event){
       subject: `${event.livemode ? '' : '[TEST] '}New order: ${total}${
         customer?.name ? ` from ${customer.name}` : ''
       }`,
-      html,
+      html, 
+      text: `New order: ${total}\n\n` +
+      items.map((i) => `${i.description} x${i.quantity ?? 1}: ${money(i.amount_total, session.currency)}`).join('\n') +
+      `\n\n${customer?.name ?? ''} ${customer?.email ?? ''}\n\nView: ${dashboardUrl}`,
     },
     // Stripe can deliver the same event twice; this prevents duplicate emails.
     { idempotencyKey: `order-${event.id}` },
@@ -146,53 +171,46 @@ export const Route = createFileRoute('/api/webhooks/stripe')({
 
         let event: Stripe.Event
         try {
-          event = stripe.webhooks.constructEvent(body, sig, webhookSecret)
+          event = await stripe.webhooks.constructEventAsync(body, sig, webhookSecret)
         } catch (err) {
           console.error('Webhook signature verification failed', err)
           return new Response('Invalid signature', { status: 400 })
         }
 
-                if (event.type === 'checkout.session.completed') {
-  const session = event.data.object as Stripe.Checkout.Session
+                const session = event.data.object as Stripe.Checkout.Session
+                const completed = event.type === 'checkout.session.completed' && session.payment_status === 'paid'
+                const expired = event.type === 'checkout.session.expired'
+                if (!completed && !expired) return new Response('ok')
 
-  if (session.payment_status === 'paid') {
-    const db = getDb()
+                const db = getDb()
+                const claimed = await db
+                  .insert(processedSessions)
+                  .values({ sessionId: session.id })
+                  .onConflictDoNothing()
+                  .returning()
+                if (claimed.length === 0) return new Response('ok')
 
-    // Skip if we've already handled this session (Stripe retries)
-    const claimed = await db
-      .insert(processedSessions)
-      .values({ sessionId: session.id })
-      .onConflictDoNothing()
-      .returning()
+                try {
+                  if (completed) await sendOrderEmail(session.id, event)
 
-    if (claimed.length > 0) {
-      const items: { t: string; s: string }[] = JSON.parse(session.metadata?.cart ?? '[]')
-      const oversold: string[] = []
+                  if (expired) {
+                    const items: { t: string; s: string }[] = JSON.parse(session.metadata?.cart ?? '[]')
+                    for (const m of items) {
+                      if (m.t !== 'o') continue
+                      const painting = products.paintings.find((p) => p.slug === m.s)
+                      if (!painting) continue
+                      await db.update(originalsStock)
+                        .set({ stock: sql`${originalsStock.stock} + 1` })
+                        .where(eq(originalsStock.name, painting.name))
+                    }
+                  }
+                } catch (err) {
+                  console.error('Webhook failed:', err)
+                  await db.delete(processedSessions).where(eq(processedSessions.sessionId, session.id))
+                  return new Response('Failed', { status: 500 }) // Stripe retries
+                }
 
-      for (const m of items) {
-        if (m.t !== 'o') continue
-        const painting = products.paintings.find((p) => p.slug === m.s)
-        if (!painting) continue
-
-        const updated = await db
-          .update(originalsStock)
-          .set({ stock: sql`${originalsStock.stock} - 1` })
-          .where(and(eq(originalsStock.name, painting.name), gt(originalsStock.stock, 0)))
-          .returning()
-
-        if (updated.length === 0) oversold.push(painting.name)
-      }
-
-      try {
-        await sendOrderEmail(session.id, event)
-      } catch (err) {
-        console.error('Failed to send order email:', err)
-      }
-    }
-  }
-}
-
-        return new Response('ok', { status: 200 })
+                return new Response('ok', { status: 200 })
       },
     },
   },

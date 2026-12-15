@@ -359,6 +359,35 @@ export const products = {
 
         },
 
+        {
+            id: 4,
+            name: "fiveinthemorning",
+            slug: "fiveinthemorning",
+            medium: "Acrylic paint and marker on canvas",
+            size: "25 x 28 inches",
+            price: 250,
+            prints: [
+               {sizes: "8 x 10 in.", price: 50},
+                {sizes: "11 x 14 in.", price: 95},
+                {sizes: "20 x 24 in.", price: 150},
+                {sizes: "24 x 36 in.", price: 210},
+                
+            ],
+            images: ["/assets/products/fiveam-large.webp"],
+            productImage: "/assets/products/fiveam.jpg",
+            thumbnail:["/assets/products/fiveam-thumbnail.webp"],
+            description: "",
+            year: "2026",
+            timedRelease: {
+                set: true,
+                from: new Date(2026, 11, 15, 12, 0),
+                to: new Date(2026, 11, 21, 24, 0),
+            },
+            
+
+
+        },
+
     
         
     ],

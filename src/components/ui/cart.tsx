@@ -8,9 +8,12 @@ import { Input } from './input'
 import { Spinner } from './spinner'
 import { Field, FieldError } from '@/components/ui/field'
 import { z } from 'zod'
-import { useState } from 'react'
+import { useState, useEffect} from 'react'
 import { submitCouponCode } from '#/serverFunctions/coupon'
 import {Timer} from './limitedrelease'
+import { shippingCents, SHIPPING_COUNTRIES } from '@/lib/shipping'
+
+
 
 
 
@@ -30,6 +33,27 @@ export function Cart () {
 
    
       const [status, setStatus] = useState<Status>('idle')
+
+        const [address, setAddress] = useState({
+          name: '', line1: '', line2: '', city: '', state: '', postal_code: '', country: 'US',
+        })
+        const [checkoutError, setCheckoutError] = useState('')
+
+        useEffect(() => {
+          fetch('/api/location')
+            .then((r) => r.json())
+            .then((loc) => setAddress((a) => ({
+              ...a,
+              country: SHIPPING_COUNTRIES.includes(loc.country) ? loc.country : a.country,
+              postal_code: a.postal_code || loc.zip,
+            })))
+            .catch(() => {})
+        }, [])
+
+        const hasOriginal = cart.some((i: CartItem) => i.productType === 'original')
+        const shipping = address.postal_code.length >= 3
+          ? shippingCents(address.country, address.postal_code, hasOriginal) / 100
+          : null
     
 
   
@@ -65,28 +89,33 @@ export function Cart () {
 
     })
 
-    async function handleCheckout () {
+   async function handleCheckout() {
+  const { name, line1, city, postal_code } = address
+  if (!name || !line1 || !city || !postal_code) {
+    setCheckoutError('Please fill in your shipping address.')
+    return
+  }
 
-        setIsLoading(true);
-        try{
-         const res = await fetch('/api/checkout', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({cart})
-         })
-         const {url} = await res.json()
-         if (url){
-            window.location.href = url
-           
-         } else {
-            throw new Error ('No checkout URL returned')
-         }
-    }catch(e){
-        setIsLoading(false);
-        console.log("something went wrong: " + e)
-
-    }
-    }
+  setCheckoutError('')
+  setIsLoading(true)
+  try {
+    const res = await fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        cart,
+        address,
+        code: status === 'success' ? couponForm.state.values.code : undefined,
+      }),
+    })
+    const data = await res.json()
+    if (!data.url) throw new Error(data.error ?? 'Checkout failed')
+    window.location.href = data.url
+  } catch (e) {
+    setIsLoading(false)
+    setCheckoutError(e instanceof Error ? e.message : 'Checkout failed')
+  }
+}
 
 
 
@@ -203,11 +232,13 @@ export function Cart () {
                 
                 <div className = "flex flex-row lg:pr-40  gap-5 mb-15 lg:justify-end w-full ">
                   <h1 className = "text-3xl lg:text-4xl ">Subtotal: </h1>
-                  <h1 className={`${discount > 0 ? "line-through opacity-30 font-light " : ""}text-3xl lg:text-4xl  `}> ${subtotal .toLocaleString()}</h1>
-                {discount > 0 && <h1 className='text-3xl lg:text-4xl  '> ${discount > 0 ? ((subtotal - (subtotal *discount))).toLocaleString() : subtotal.toLocaleString()}</h1>}
+                  <h1 className={`${discount > 0 ? "line-through opacity-30 font-light " : ""}text-3xl lg:text-4xl  `}> ${subtotal.toLocaleString()}</h1>
+                {discount > 0 && <h1 className='text-3xl lg:text-4xl  '> ${discount > 0 ? ((subtotal - (subtotal *discount))).toLocaleString() : (subtotal + (shipping?.toFixed(2) ? shipping?.toFixed(2) : 0).toLocaleString())}</h1>}
                 </div>
 
-                 <div className=" relative w-full justify-end flex lg:w-100 rise-in">
+                <div className = "flex flex-col">
+
+                 {/* <div className=" relative w-full justify-end flex lg:w-100 rise-in">
                       <couponForm.Field
                         name="code"
                         children={(field) => {
@@ -263,6 +294,8 @@ export function Cart () {
                           )
                         }}
                       />
+
+                                          
                 
                       <Button
                         disabled={isLoading}
@@ -272,9 +305,55 @@ export function Cart () {
                         {isLoading ? 'Submitting' : 'Submit'}
                         {isLoading && <Spinner />}
                       </Button>
+                    </div> */}
+
+                      <div className="flex mb-5 flex-col gap-2 lg:w-100  w-full">
+                        <p className="font-light">Ship to</p>
+                        <select
+                          value={address.country}
+                          onChange={(e) => setAddress({ ...address, country: e.target.value })}
+                          className="border border-black/60 rounded-md p-2"
+                        >
+                          {SHIPPING_COUNTRIES.map((c) => <option key={c}>{c}</option>)}
+                        </select>
+                        <div className='gap-2  flex flex-col'>
+                        {([
+                          ['name', 'Full name'], ['line1', 'Address'], ['line2', 'Apt (optional)'],
+                          ['city', 'City'],
+                        ] as const).map(([key, label]) => (
+                          <Input
+                            key={key}
+                            placeholder={label}
+                            aria-label={label}
+                            value={address[key]}
+                            onChange={(e) => setAddress({ ...address, [key]: e.target.value })}
+                            className = "border-black/60"
+                          />
+                        ))}
+
+                      <div className='flex flex-row gap-3'>
+                        {([
+                           ['state', 'State / province'], ['postal_code', 'ZIP / postal code'],
+                        ] as const).map(([key, label]) => (
+                          <Input
+                            key={key}
+                            placeholder={label}
+                            aria-label={label}
+                            value={address[key]}
+                            onChange={(e) => {setAddress({ ...address, [key]: e.target.value });}}
+                            className = "border-black/60"
+                          />
+                        ))}
+
+                        </div>
+
+                        <p>{shipping === null ? '' : `Shipping: $${shipping.toFixed(2)}`}</p>
+                        {checkoutError && <p className="text-red-500">{checkoutError}</p>}
+                      </div>
+                      </div>
                     </div>
 
-                                    <StyledButton onClick = {handleCheckout} disabled = {isLoading} className=' bg-[#FAD305] w-full mb-3'>Checkout</StyledButton>
+                                    <StyledButton onClick = {handleCheckout} disabled = {isLoading} className=' bg-[#FAD305] w-full mb-3'>Proceed to Checkout</StyledButton>
 
 
 

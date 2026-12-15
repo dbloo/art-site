@@ -24,6 +24,7 @@ import { Route as PaintingsRouteImport } from './routes/paintings'
 import { Route as PrintsRouteImport } from './routes/prints'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
+import { Route as ApiLocationRouteImport } from './routes/api/location'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout/success'
 import { Route as CoverSlugRouteImport } from './routes/cover/$slug'
 import { Route as DrawingSlugRouteImport } from './routes/drawing/$slug'
@@ -112,6 +113,11 @@ const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
   path: '/api/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLocationRoute = ApiLocationRouteImport.update({
+  id: '/api/location',
+  path: '/api/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
   id: '/checkout/success',
   path: '/checkout/success',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/prints': typeof PrintsRoute
   '/privacy': typeof PrivacyRoute
   '/api/checkout': typeof ApiCheckoutRoute
+  '/api/location': typeof ApiLocationRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/cover/$slug': typeof CoverSlugRoute
   '/drawing/$slug': typeof DrawingSlugRoute
@@ -218,6 +225,7 @@ export interface FileRoutesByTo {
   '/prints': typeof PrintsRoute
   '/privacy': typeof PrivacyRoute
   '/api/checkout': typeof ApiCheckoutRoute
+  '/api/location': typeof ApiLocationRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/cover/$slug': typeof CoverSlugRoute
   '/drawing/$slug': typeof DrawingSlugRoute
@@ -248,6 +256,7 @@ export interface FileRoutesById {
   '/prints': typeof PrintsRoute
   '/privacy': typeof PrivacyRoute
   '/api/checkout': typeof ApiCheckoutRoute
+  '/api/location': typeof ApiLocationRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/cover/$slug': typeof CoverSlugRoute
   '/drawing/$slug': typeof DrawingSlugRoute
@@ -279,6 +288,7 @@ export interface FileRouteTypes {
     | '/prints'
     | '/privacy'
     | '/api/checkout'
+    | '/api/location'
     | '/checkout/success'
     | '/cover/$slug'
     | '/drawing/$slug'
@@ -308,6 +318,7 @@ export interface FileRouteTypes {
     | '/prints'
     | '/privacy'
     | '/api/checkout'
+    | '/api/location'
     | '/checkout/success'
     | '/cover/$slug'
     | '/drawing/$slug'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/prints'
     | '/privacy'
     | '/api/checkout'
+    | '/api/location'
     | '/checkout/success'
     | '/cover/$slug'
     | '/drawing/$slug'
@@ -367,6 +379,7 @@ export interface RootRouteChildren {
   PrintsRoute: typeof PrintsRoute
   PrivacyRoute: typeof PrivacyRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
+  ApiLocationRoute: typeof ApiLocationRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   CoverSlugRoute: typeof CoverSlugRoute
   DrawingSlugRoute: typeof DrawingSlugRoute
@@ -488,6 +501,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/location': {
+      id: '/api/location'
+      path: '/api/location'
+      fullPath: '/api/location'
+      preLoaderRoute: typeof ApiLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/checkout/success': {
       id: '/checkout/success'
       path: '/checkout/success'
@@ -591,6 +611,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrintsRoute: PrintsRoute,
   PrivacyRoute: PrivacyRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
+  ApiLocationRoute: ApiLocationRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   CoverSlugRoute: CoverSlugRoute,
   DrawingSlugRoute: DrawingSlugRoute,

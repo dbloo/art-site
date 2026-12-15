@@ -6,6 +6,7 @@ import { products, sellingPrints, sellingOriginals } from '@/siteinfo/products' 
 import { getDb} from '@/db' // adjust to wherever your drizzle instance lives
 import { couponCodes, originalsStock } from '@/db/schema' // adjust path
 import {SALE, applySale} from "@/components/ui/sale"
+import { SHIPPING_COUNTRIES, shippingCents } from '@/lib/shipping'
 
 const stripe = new Stripe(
   process.env.NODE_ENV === 'development'
@@ -15,17 +16,6 @@ const stripe = new Stripe(
 
 const db = getDb();
 
-const SHIPPING_COUNTRIES = [
-  // North America
-  'US', 'CA', 'MX',
-  // UK and Europe
-  'GB', 'IE', 'FR', 'DE', 'ES', 'IT', 'NL', 'BE', 'PT', 'AT', 'CH',
-  'SE', 'NO', 'DK', 'FI',
-  // Caribbean
-  'JM', 'BS', 'BB', 'TT',
-  // Asia-Pacific
-  'AU', 'NZ', 'JP', 'SG',
-] as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[]
 
 
 function resolveItem(item: any) {
@@ -78,7 +68,7 @@ export const Route = createFileRoute('/api/checkout')({
       POST: async ({ request }) => {
         const reserved: string[] = [] // originals we've decremented, for rollback
         try {
-          const { cart, code } = await request.json()
+          const { cart, code, address } = await request.json()
 
           if (!Array.isArray(cart) || cart.length === 0 || cart.length > 20) {
             return Response.json({ error: 'Invalid cart' }, { status: 400 })
@@ -120,16 +110,18 @@ export const Route = createFileRoute('/api/checkout')({
           for (const r of resolved) {
             if (r.productType !== 'original') continue
 
-            const [row] = await db
-              .select()
-              .from(originalsStock)
-              .where(and(eq(originalsStock.name, r.name), gt(originalsStock.stock, 0)))
-              .limit(1)
+              const [row] = await db
+          .update(originalsStock)
+          .set({ stock: sql`${originalsStock.stock} - 1` })
+          .where(and(eq(originalsStock.name, r.name), gt(originalsStock.stock, 0)))
+          .returning()
 
-            if (!row) {
-              return Response.json({ error: `${r.name} is no longer available` }, { status: 409 })
-            }
-}
+        if (!row) {
+          await restoreStock(reserved)
+          return Response.json({ error: `${r.name} is no longer available` }, { status: 409 })
+        }
+        reserved.push(r.name)
+      }
 
           // 4. Create the Checkout Session
           const baseUrl =
@@ -143,15 +135,43 @@ export const Route = createFileRoute('/api/checkout')({
               price_data: {
                 currency: 'usd',
                 product_data: {
-                  name: `${r.name}${r.size ? ` (${r.size})` : ''}`,
+                  name: `${r.name}${r.size ? ` [${r.size}]` : ''} ${r.productType}`,
                   images: [`${process.env.SITE_URL}${r.image}`],
                 },
                 unit_amount: Math.round(r.unitPrice * 100),
               },
               quantity: r.qty,
             })),
+            shipping_options: [{
+              shipping_rate_data: {
+                type: 'fixed_amount',
+                display_name: 'Shipping',
+                fixed_amount: {
+                  currency: 'usd',
+                  amount: shippingCents(
+                    address.country,
+                    address.postal_code,
+                    resolved.some((r) => r.productType === 'original'),
+                  ),
+                },
+              },
+            }],
+            payment_intent_data: {
+              shipping: {
+                name: address.name,
+                address: {
+                  line1: address.line1, line2: address.line2, city: address.city,
+                  state: address.state, postal_code: address.postal_code, country: address.country,
+                },
+              },
+               metadata: {
+                  ship_to: [
+                    address.name, address.line1, address.line2, address.city,
+                    address.state, address.postal_code, address.country,
+                  ].filter(Boolean).join(', ').slice(0, 500),
+                },
+            },
             discounts,
-            shipping_address_collection: { allowed_countries: SHIPPING_COUNTRIES },
             success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${baseUrl}/cart`,
             expires_at: Math.floor(Date.now() / 1000) + 30 * 60,

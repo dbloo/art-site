@@ -182,7 +182,7 @@ export const TimedRelease = ({className, children, item, from, to}: TimedRelease
                         </div>
 
                         <h1 className="text-3xl lg:text-left text-center mt-5 font-bold mb-5">{print?.name}</h1>
-                        <p className = "text-black/70 lg:text-left text-center">Available until {to.toDateString()}</p>
+                        {(from.getTime() > currentDate.getTime()) && from.getDate() >= currentDate.getDate() ? (<p className = "text-black/70 lg:text-left text-center">Available on {from.toDateString()}</p>):(<p className = "text-black/70 lg:text-left text-center">Available until {to.toDateString()}</p>)}
 
                         <div className="flex flex-row justify-between w-full">
                             {from < currentDate && (

@@ -131,16 +131,17 @@ const fmt = (n: number) =>
 
         <div className='   overflow-clip relative w-full gap-5 h-auto lg:h-5/6 flex flex-col lg:flex-row lg:p-8 p-5 border z-1000 bg-white  border-black rounded-2xl'>
 
-                            {product?.timedRelease.to.getTime()  > new Date().getTime() && <p className = {`font-light mt-5 text-center text-black/50`}>Available until {product?.timedRelease.to.toDateString()}</p>}
-                <div className={` relative`}><GalleryCarousel images = {product ? product?.images: []}></GalleryCarousel>
+                              <div className = "font-light py-5 text-center text-black/50 flex flex-col">{product.timedRelease.set && <div>{product?.timedRelease.to.getTime()  > new Date().getTime()  ? (<p className = {``}>Available until {product?.timedRelease.to.toDateString()}</p>) :(<p className = {``}>Available on {product?.timedRelease.from.toDateString()}</p>)}</div>}
+                <div className={` relative ${product.timedRelease.set ? "mt-5": "mt-0"}`}><GalleryCarousel images = {product ? product?.images: []}></GalleryCarousel>
  
                     <div className={`${product?.timedRelease.to.getTime()  > new Date().getTime() ? "spin-glow": ""}`}></div>
                 
                 </div>
+                </div>
 
-                {product?.timedRelease.to.getTime()  > new Date().getTime() && <div className=''><Timer className = "p-5 items-center justify-center -z-10 text-xl lg:text-2xl  absolute left-0 text-center w-full top-0 rounded-none" from = {product.timedRelease.from} to = {product.timedRelease.to}/></div>}
+                {product?.timedRelease.to.getTime()  > new Date().getTime() && <div className=''><Timer className = "p-5 mb-10 items-center justify-center -z-10 text-xl lg:text-2xl  absolute left-0 text-center w-full top-0 rounded-none" from = {product.timedRelease.from} to = {product.timedRelease.to}/></div>}
       
-            <div className = "lg:ml-10 flex flex-col gap-5 text-left">
+            <div className = {`lg:ml-10  ${product.timedRelease.set ? "lg:mt-10": "mt-0"} flex flex-col gap-5 text-left`}>
                 <h1 className='text-4xl text-center rise-in lg:text-6xl  lg:text-left font-bold '>{product?.name}</h1>
                 <p className='opacity-60 font-light'>Printed onto acid-free archival paper via a high-resolution digital ink-jet that offers unrivaled UV resistance and color depth.</p>
                 {product?.description && <p>{product.description}</p>}
