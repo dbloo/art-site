@@ -21,7 +21,7 @@ function RouteComponent() {
 
   const { session_id } = Route.useSearch() as { session_id?: string }
   const { cart, clearCart } = useCart()
-  const [status, setStatus] = useState<'checking' | 'success' | 'error'>('checking')
+  const [status, setStatus] = useState<'checking' | 'success' |'processing' | 'error'>('checking')
 
 
    useEffect(() => {
@@ -47,11 +47,16 @@ function RouteComponent() {
    useEffect(() => {
     if (!session_id) return setStatus('error')
     verifyCheckoutSession({ data: session_id })
-      .then(({ paid }) => {
-        if (paid) {
+      .then(({ paid, error }) => {
+        if (paid && !error) {
         
           clearCart()
           setStatus('success')
+        } else if (paid && error) {
+
+          clearCart()
+          setStatus('processing')
+
         } else {
           setStatus('error')
         }
@@ -60,6 +65,7 @@ function RouteComponent() {
   }, [session_id])
 
   if (status === 'checking') return <div className=' flex flex-row gap-10 items-center justify-center w-screen h-screen '><p>Confirming your order...</p><Spinner></Spinner></div>
+  if (status === 'processing') return<div className='w-screen h-screen flex flex-row  text-center items-center justify-center text-black'><p>We're confirming your payment. You'll get an email from art@dominicbloomfield.com shortly.</p></div>
   if (status === 'error') return<div className='w-screen h-screen flex flex-row  text-center items-center justify-center text-black'><p>Sorry, we couldn't confirm your payment.</p></div>
   return (
   

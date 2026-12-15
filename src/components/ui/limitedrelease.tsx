@@ -71,11 +71,11 @@ function formatTime () {
       }
   
       if (minutes > 1) {
-        return `Available in ${pad(hours)}${pad(minutes)}:${pad(seconds)}`;
+        return `Available in ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s `;
       }
   
       if (minutes === 1) {
-        return `Available in ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+        return `Available in ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s `;
       }
 
       if (seconds > 1) { 
@@ -177,7 +177,7 @@ export const TimedRelease = ({className, children, item, from, to}: TimedRelease
                             />
 
                             <div className="absolute inset-0 z-10">
-                            <Timer children={children} className={className} from={fromDate} to={toDate} />
+                            {(from.getTime() > currentDate.getTime()) && from.getDate() >= currentDate.getDate() && <Timer children={children} className={className} from={fromDate} to={toDate} />}
                             </div>
                         </div>
 

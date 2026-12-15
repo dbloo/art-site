@@ -1,6 +1,6 @@
 
 export const sellingPrints = ["Proto", "SRII", "Heelflip", "Unplugged"]
-export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII"]
+export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII", "Proto"]
 
 const from = new Date ('2026-12-07T00:00:00-05:00')
 
@@ -447,7 +447,7 @@ export const products = {
             productImage: "/assets/products/crystal.jpg",
             thumbnail:["/assets/products/crystal-thumbnail.webp"],
             description: "Signed by the artist. Does not come framed",
-            year: "2025"
+            year: "2026"
 
         },
 
@@ -462,7 +462,7 @@ export const products = {
             productImage: "/assets/products/horizon.jpg",
             thumbnail:["/assets/products/horizon-thumbnail.webp"],
             description: "Signed by the artist. Does not come stretched or framed",
-            year: "2025"
+            year: "2026"
 
         },
 
@@ -477,7 +477,7 @@ export const products = {
             productImage: "/assets/products/adequate.jpg",
             thumbnail:["/assets/products/adequate-thumbnail.webp"],
             description: "Signed by the artist. Does not come framed.",
-            year: "2025"
+            year: "2022"
 
         },
 
@@ -568,7 +568,7 @@ export const products = {
             productImage: "/assets/products/unplugged.jpg",
             thumbnail:["/assets/products/unplugged-thumbnail.webp", ],
             description: "Signed by the artist. Does not come stretched or framed.",
-            year: "2021"
+            year: "2026"
 
         },
 
@@ -583,7 +583,7 @@ export const products = {
             productImage: "/assets/products/heelflip.jpg",
             thumbnail:["/assets/products/heelflip-thumbnail.webp", ],
             description: "Signed by the artist. Does not come stretched or framed.",
-            year: "2021"
+            year: "2026"
 
         },
 
@@ -598,7 +598,22 @@ export const products = {
             productImage: "/assets/products/SRII.jpg",
             thumbnail:["/assets/products/SRII-thumbnail.webp", ],
             description: "Signed by the artist. Does not come stretched or framed.",
-            year: "2021"
+            year: "2026"
+
+        },
+
+        {
+            id: 6,
+            name: "Proto",
+            slug: "proto",
+            medium: "Acrylic paint and marker on canvas",
+            size: "72 x 60 inches",
+            price: 10000,
+            images: ["/assets/products/proto-large.webp",],
+            productImage: "/assets/products/proto.jpg",
+            thumbnail:["/assets/products/proto-thumbnail.webp", ],
+            description: "Signed by the artist. Does not come stretched or framed.",
+            year: "2026"
 
         },
     ]

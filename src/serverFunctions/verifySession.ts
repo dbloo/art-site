@@ -9,9 +9,9 @@ export const verifyCheckoutSession = createServerFn({ method: 'GET' })
   .handler(async ({ data: sessionId }) => {
     try {
       const session = await stripe.checkout.sessions.retrieve(sessionId)
-      return { paid: session.payment_status === 'paid' }
-    } catch (error) {
-      console.error('Error verifying checkout session:', error)
-      return { paid: false }
+      return { paid: session.payment_status === 'paid', error: false }
+    } catch (error: any) {
+      console.error('Error verifying checkout session:', error?.code, error?.message)
+      return { paid: false, error: true }
     }
   })

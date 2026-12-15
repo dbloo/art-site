@@ -316,7 +316,7 @@ export function ProductInfoOriginals ({slug} : {slug: string}) {
 
                 <div className = {`rise-in flex flex-row items-center text-center gap-5 ${isOnSale ?? "mr-10"} justify-center`}>
                 {isOnSale && <p className = "lg:text-5xl text-3xl  line-through decoration-2 lg:decoration-3 opacity-30 font-light mt-10 mb-10 text-center">${price?.toLocaleString()}</p>}
-                <p className='lg:text-6xl text-4xl  lg:font-light mt-10 mb-10 text-center'>${isOnSale ? discountPrice.toLocaleString() : price ?? price.toLocaleString()}</p>
+                <p className='lg:text-6xl text-4xl  lg:font-light mt-10 mb-10 text-center'>${isOnSale ? discountPrice.toLocaleString() : price?.toLocaleString()}</p>
                 </div>
 
                 <div className=' relative w-full flex flex-col'>
