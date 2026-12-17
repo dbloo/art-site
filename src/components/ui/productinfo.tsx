@@ -16,6 +16,7 @@ import { applySale } from './sale'
 import {Timer} from './limitedrelease'
 import { NotFound } from './notfound'
 import { BellDot } from 'lucide-react'
+import { ProductNotifyModal } from './emailCapture'
 
 
 
@@ -80,6 +81,8 @@ const discounted = unitSalePrice < unitPrice
 const total = unitSalePrice * quantity
 const fullTotal = unitPrice * quantity
 
+const [emailModal, displayEmailModal] = useState(false)
+
 const fmt = (n: number) =>
   n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 })
     const [loading, setLoading] = useState(false);
@@ -120,12 +123,16 @@ const fmt = (n: number) =>
        
     }
 
+    
+
     if (!product) return <NotFound/>
 
     return (
+        <>                    {emailModal &&<ProductNotifyModal inStock = {selling} setOpen = {displayEmailModal} item = {product.name}></ProductNotifyModal>} 
+
         <div className='rise-in lg:w-screen w-full mb-30 h-full lg:h-auto justify-center flex items-center transition-all ease-in-out duration-75'>
 
-
+        
         <div className="justify-center w-full lg:pt-30 pt-25 h-auto  relative  flex flex-col  gap-5 lg:px-60  p-5 ">
             <Link className = "w-25"to = {`/prints`}><Button className = " cursor-pointer hover:bg-black/10 justify-baseline items-center w-25 -z-10  bg-white text-black border border-black"><ChevronLeft></ChevronLeft>Back </Button></Link>
 
@@ -180,7 +187,18 @@ const fmt = (n: number) =>
                 <p className="lg:text-6xl text-4xl lg:font-light mt-10 mb-10 text-center">
                     ${fmt(total)}
                 </p>
-                </div>):(<div className = "my-10 flex gap-5 flex-row w-full items-center justify-center"><Link to = "#newsletter"><div className = "hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 flex flex-row  gap-5 border border-black/10 rounded-full  pr-5 items-center shadow-lg"><span className="bg-[#FAD305] shadow-lg border-2 cursor-pointer hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 border-black flex  size-8 items-center justify-center rounded-full "><BellDot size = {18} className = ""/></span><p className = "lg:text-lg text-xs ">Notify me when this item is available.</p></div></Link></div>)}
+                </div>):(
+                    
+                    <div className = "my-10 flex gap-5 flex-row w-full items-center justify-center">
+                    
+                    <div onClick = {()=> {displayEmailModal(true)}} className = "hover:-translate-y-0.5 cursor-pointer ease-in-out transition-all hover:brightness-110 flex flex-row  gap-5 border border-black/10 rounded-full  pr-5 items-center shadow-lg">
+                    <span className="bg-[#FAD305] shadow-lg border-2 cursor-pointer hover:-translate-y-0.5 ease-in-out transition-all hover:brightness-110 border-black flex  size-8 items-center justify-center rounded-full ">
+                        <BellDot size = {18} className = ""/>
+                        </span><p className = "lg:text-lg text-xs ">Notify me when this item is available.</p></div></div>
+                    )}
+
+
+
 
                 <div className=' relative w-full flex flex-col'>
                 <StyledButton disabled = {isLoading || !selling} onClick = {selling ? handleAddToCart : ()=>{}} color = " bg-[#FAD305]" className = {` ${selling ? "cursor-pointer" : "cursor-not-allowed"} border-black border w-full `}>{isLoading ? "Adding to your cart..." : !selling ? "Sorry this item currently isnt for sale." : "Add to your cart"}</StyledButton>
@@ -193,6 +211,7 @@ const fmt = (n: number) =>
         
         </div>
         </div>
+        </>
     )
 }
 
