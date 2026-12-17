@@ -55,6 +55,15 @@ export const submitEmail = createServerFn({ method: 'POST' }).handler(
         subject: "You're in!",
         html,
       })
+
+      const {error: contactError} = await resend.contacts.create({
+        email: email,
+      })
+
+      if(contactError){
+        console.error ("Failed to create contact: ", contactError )
+        return {success: false} as const
+      }
     } catch (e: any) {
       console.error('Failed to send welcome email:', e.message, e.code, e.detail)
     }
