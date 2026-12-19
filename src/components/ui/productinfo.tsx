@@ -131,7 +131,7 @@ const fmt = (n: number) =>
 
         <div className='   overflow-clip relative w-full gap-5 h-auto lg:h-5/6 flex flex-col lg:flex-row lg:p-8 p-5 border z-1000 bg-white  border-black rounded-2xl'>
 
-                              <div className = "font-light py-5 text-center text-black/50 flex flex-col">{product.timedRelease.set && <div>{product?.timedRelease.to.getTime()  > new Date().getTime()  ? (<p className = {``}>Available until {product?.timedRelease.to.toDateString()}</p>) :(<p className = {``}>Available on {product?.timedRelease.from.toDateString()}</p>)}</div>}
+                              <div className = "font-light py-5 text-center text-black/50 flex flex-col">{product.timedRelease.set && <div>{product?.timedRelease.from.getDate()  < new Date().getDate() && product?.timedRelease.from.getTime()  < new Date().getTime()  ? (<p className = {``}>Available until {product?.timedRelease.to.toDateString()}</p>) :(<p className = {``}>Available on {product?.timedRelease.from.toDateString()}</p>)}</div>}
                 <div className={` relative ${product.timedRelease.set ? "mt-5": "mt-0"}`}><GalleryCarousel images = {product ? product?.images: []}></GalleryCarousel>
  
                     <div className={`${product?.timedRelease.to.getTime()  > new Date().getTime() ? "spin-glow": ""}`}></div>

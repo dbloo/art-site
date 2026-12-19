@@ -1,5 +1,5 @@
 
-export const sellingPrints = ["Proto", "SRII", "Heelflip", "Unplugged", "fiveinthemorning"]
+export const sellingPrints = ["Horizon", "SRII", "Heelflip", "Unplugged", "fiveinthemorning"]
 export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII", "Proto"]
 
 const from = new Date ('2026-12-07T00:00:00-05:00')
@@ -170,31 +170,7 @@ export const products = {
 
         },
 
-        {
-            id: 8,
-            name: "Horizon",
-            slug: "horizon",
-            medium: "Acrylic on canvas",
-            size: "18 x 24 inches",
-            price: 250,
-            prints: [
-               {sizes: "8 x 8 in.", price: 50},
-                {sizes: "12 x 12 in.", price: 95},
-                {sizes: "24 x 24 in.", price: 150},
-            ],
-            images: ["/assets/products/horizon-large.webp"],
-            productImage: "/assets/products/horizon.jpg",
-            thumbnail:["/assets/products/horizon-thumbnail.webp"],
-            description: "",
-            year: "2026",
-            timedRelease: {
-                set: false,
-                from: new Date(''),
-                to: new Date(''),
-            },
-
-
-        },
+        
 
     
 
@@ -383,7 +359,35 @@ export const products = {
                 from: new Date(2026, 11, 15, 12, 0),
                 to: new Date(2026, 11, 21, 24, 0),
             },
+
             
+            
+
+
+        },
+
+        {
+            id: 8,
+            name: "Horizon",
+            slug: "horizon",
+            medium: "Acrylic on canvas",
+            size: "18 x 24 inches",
+            price: 250,
+            prints: [
+               {sizes: "8 x 8 in.", price: 50},
+                {sizes: "12 x 12 in.", price: 95},
+                {sizes: "24 x 24 in.", price: 150},
+            ],
+            images: ["/assets/products/horizon-large.webp"],
+            productImage: "/assets/products/horizon.jpg",
+            thumbnail:["/assets/products/horizon-thumbnail.webp"],
+            description: "",
+            year: "2026",
+            timedRelease: {
+                set: true,
+                from: new Date(2026, 11, 21, 12, 0),
+                to: new Date(2026, 11, 28, 23, 59),
+            },
 
 
         },
