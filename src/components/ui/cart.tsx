@@ -372,6 +372,8 @@ export function Cart () {
             
                 </>)}
 
+                <p className='text-black/80'>Got questions about collecting art? <Link className='underline' to = "/faqs">View our FAQs</Link></p>
+
 
             <div className='mt-20 flex flex-col w-full gap-10 '>
                 

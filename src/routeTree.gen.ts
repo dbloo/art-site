@@ -15,6 +15,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CoverartRouteImport } from './routes/coverart'
 import { Route as DrawingsRouteImport } from './routes/drawings'
+import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as FlyersRouteImport } from './routes/flyers'
 import { Route as GraphicdesignRouteImport } from './routes/graphicdesign'
 import { Route as LogosRouteImport } from './routes/logos'
@@ -66,6 +67,11 @@ const CoverartRoute = CoverartRouteImport.update({
 const DrawingsRoute = DrawingsRouteImport.update({
   id: '/drawings',
   path: '/drawings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FlyersRoute = FlyersRouteImport.update({
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/coverart': typeof CoverartRoute
   '/drawings': typeof DrawingsRoute
+  '/faqs': typeof FaqsRoute
   '/flyers': typeof FlyersRoute
   '/graphicdesign': typeof GraphicdesignRoute
   '/logos': typeof LogosRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/coverart': typeof CoverartRoute
   '/drawings': typeof DrawingsRoute
+  '/faqs': typeof FaqsRoute
   '/flyers': typeof FlyersRoute
   '/graphicdesign': typeof GraphicdesignRoute
   '/logos': typeof LogosRoute
@@ -247,6 +255,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/coverart': typeof CoverartRoute
   '/drawings': typeof DrawingsRoute
+  '/faqs': typeof FaqsRoute
   '/flyers': typeof FlyersRoute
   '/graphicdesign': typeof GraphicdesignRoute
   '/logos': typeof LogosRoute
@@ -279,6 +288,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/coverart'
     | '/drawings'
+    | '/faqs'
     | '/flyers'
     | '/graphicdesign'
     | '/logos'
@@ -309,6 +319,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/coverart'
     | '/drawings'
+    | '/faqs'
     | '/flyers'
     | '/graphicdesign'
     | '/logos'
@@ -339,6 +350,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/coverart'
     | '/drawings'
+    | '/faqs'
     | '/flyers'
     | '/graphicdesign'
     | '/logos'
@@ -370,6 +382,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CoverartRoute: typeof CoverartRoute
   DrawingsRoute: typeof DrawingsRoute
+  FaqsRoute: typeof FaqsRoute
   FlyersRoute: typeof FlyersRoute
   GraphicdesignRoute: typeof GraphicdesignRoute
   LogosRoute: typeof LogosRoute
@@ -436,6 +449,13 @@ declare module '@tanstack/react-router' {
       path: '/drawings'
       fullPath: '/drawings'
       preLoaderRoute: typeof DrawingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/flyers': {
@@ -602,6 +622,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CoverartRoute: CoverartRoute,
   DrawingsRoute: DrawingsRoute,
+  FaqsRoute: FaqsRoute,
   FlyersRoute: FlyersRoute,
   GraphicdesignRoute: GraphicdesignRoute,
   LogosRoute: LogosRoute,

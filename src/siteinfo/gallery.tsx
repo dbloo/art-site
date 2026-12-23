@@ -597,7 +597,7 @@ export const items = {
         },
 
         {
-            id: 31,
+            id: 32,
             name: "I Think I Think Too Much",
             slug: "think-too-much",
             series: "",
@@ -608,13 +608,13 @@ export const items = {
             description: "",
             year: "2026",
             forSale: false,
-            isSeries: true,
+            isSeries: false,
 
 
         },
 
          {
-            id: 31,
+            id: 33,
             name: "Unplugged",
             slug: "unplugged",
             series: "",
@@ -625,13 +625,13 @@ export const items = {
             description: "",
             year: "2026",
             forSale: false,
-            isSeries: true,
+            isSeries: false,
 
 
         },
 
         {
-            id: 31,
+            id: 34,
             name: "Proto",
             slug: "proto",
             series: "",
@@ -642,7 +642,24 @@ export const items = {
             description: "",
             year: "2026",
             forSale: false,
-            isSeries: true,
+            isSeries: false,
+
+
+        },
+
+        {
+            id: 35,
+            name: "Frontman",
+            slug: "frontman",
+            series: "",
+            medium: "Acrylic on unstretched canvas",
+            size: "24 x 24 inches",
+            images: ["/assets/products/frontman-large.webp"],
+            thumbnail: "/assets/products/frontman-thumbnail.webp",
+            description: "",
+            year: "2026",
+            forSale: false,
+            isSeries: false,
 
 
         },

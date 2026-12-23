@@ -28,6 +28,7 @@ export function Footer  () {
                     <ul className = "flex flex-col gap-3 "><p className="text-2xl  font-bold">CONNECT</p>
                 <li className="cursor-pointer "><Link  to="/about">About</Link></li>
                                 <li className="cursor-pointer "><Link  to="/contact">Contact</Link></li>
+                                <li className="cursor-pointer "><Link  to="/faqs">FAQs</Link></li>
 
                 <div className="flex flex-row w-full gap-2 lg:gap-5 items-center ">
                 <li className="cursor-pointer "><a href = "https://www.instagram.com/dom.ozail"><img className = "w-5 invert" src = "/assets/icons/instagram.svg"></img></a></li>

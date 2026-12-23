@@ -1,8 +1,7 @@
 
-export const sellingPrints = ["Horizon", "SRII", "Heelflip", "Unplugged", "fiveinthemorning"]
-export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII", "Proto"]
+export const sellingPrints = ["Horizon", "SRII", "Heelflip", "Unplugged",]
+export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII", "Proto", "Frontman"]
 
-const from = new Date ('2026-12-07T00:00:00-05:00')
 
 
 export const products = {
@@ -392,6 +391,32 @@ export const products = {
 
         },
 
+         {
+            id: 8,
+            name: "Frontman",
+            slug: "frontman",
+            medium: "Acrylic on canvas",
+            size: "24 x 24 inches",
+            price: 250,
+            prints: [
+               {sizes: "8 x 10 in.", price: 50},
+                {sizes: "11 x 14 in.", price: 95},
+                {sizes: "20 x 24 in.", price: 150},
+            ],
+            images: ["/assets/products/frontman-large.webp"],
+            productImage: "/assets/products/frontman.JPG",
+            thumbnail:["/assets/products/frontman-thumbnail.webp"],
+            description: "",
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
+
+
+        },
+
     
         
     ],
@@ -399,7 +424,7 @@ export const products = {
      paintings: [
 
         {
-            id: 1,
+            id: 1, 
             name: "Big Top",
             slug: "bigtop",
             medium: "Acrylic on canvas",
@@ -412,6 +437,8 @@ export const products = {
             year: "2026"
 
         },
+
+        
         {
             id: 2,
             name: "What if not! Complete??",
@@ -455,20 +482,7 @@ export const products = {
 
         },
 
-        {
-            id: 4,
-            name: "Horizon",
-            slug: "horizon",
-            medium: "Acrylic paint and marker on canvas",
-            size: "24 x 24 inches",
-            price: 1100,
-            images: ["/assets/products/horizon-large.webp",],
-            productImage: "/assets/products/horizon.jpg",
-            thumbnail:["/assets/products/horizon-thumbnail.webp"],
-            description: "Signed by the artist. Does not come stretched or framed",
-            year: "2026"
-
-        },
+       
 
         {
             id: 4,
@@ -606,6 +620,21 @@ export const products = {
 
         },
 
+         {
+            id: 4,
+            name: "Horizon",
+            slug: "horizon",
+            medium: "Acrylic paint and marker on canvas",
+            size: "24 x 24 inches",
+            price: 1100,
+            images: ["/assets/products/horizon-large.webp",],
+            productImage: "/assets/products/horizon.jpg",
+            thumbnail:["/assets/products/horizon-thumbnail.webp"],
+            description: "Signed by the artist. Does not come stretched or framed",
+            year: "2026"
+
+        },
+
         {
             id: 6,
             name: "Proto",
@@ -616,6 +645,21 @@ export const products = {
             images: ["/assets/products/proto-large.webp",],
             productImage: "/assets/products/proto.jpg",
             thumbnail:["/assets/products/proto-thumbnail.webp", ],
+            description: "Signed by the artist. Does not come stretched or framed.",
+            year: "2026"
+
+        },
+
+        {
+            id: 1,
+            name: "Frontman",
+            slug: "frontman",
+            medium: "Acrylic on canvas",
+            size: "15 x 15 inches",
+            price: 1500,
+            images: ["/assets/products/frontman-large.webp",],
+            productImage: "/assets/products/frontman.JPG",
+            thumbnail: ["/assets/products/frontman-thumbnail.webp"],
             description: "Signed by the artist. Does not come stretched or framed.",
             year: "2026"
 

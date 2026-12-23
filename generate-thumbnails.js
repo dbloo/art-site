@@ -41,7 +41,7 @@ async function processImage(file) {
 async function run() {
   const files = await fs.readdir(INPUT_DIR);
   for (const file of files) {
-    await processImage("proto.jpg");
+    await processImage("frontman.jpg");
   }
   console.log("✅ All thumbnails generated!");
 }
