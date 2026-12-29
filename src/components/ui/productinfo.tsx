@@ -16,6 +16,7 @@ import { applySale } from './sale'
 import {Timer} from './limitedrelease'
 import { NotFound } from './notfound'
 import { BellDot } from 'lucide-react'
+import { calculateShippingRates } from '@/lib/shipping'
 
 
 
@@ -113,6 +114,7 @@ const fmt = (n: number) =>
 
 
         addToCart(item);
+
         setTimeout(()=> {setStatus("")},7000)
 
 

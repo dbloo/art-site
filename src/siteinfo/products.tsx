@@ -1,6 +1,6 @@
 
-export const sellingPrints = ["Horizon", "SRII", "Heelflip", "Unplugged",]
-export const sellingOriginals = ["Horizon", "Sundown", "Heavy",  "Unplugged", "SRII", "Proto", "Frontman"]
+export const sellingPrints = [ "SRII", "Heelflip", "Unplugged", "Moore", "What if not! Complete??", "Fly Catcher"]
+export const sellingOriginals = ["Horizon", "Fly Catcher",  "Unplugged", "SRII", "Proto", "Frontman"]
 
 
 
@@ -281,6 +281,32 @@ export const products = {
 
         {
             id: 8,
+            name: "Fly Catcher",
+            slug: "flycatcher",
+            medium: "Acrylic on canvas",
+            size: "48 x 48 inches",
+            price: 250,
+            prints: [
+               {sizes: "8 x 8 in.", price: 50},
+                {sizes: "12 x 12 in.", price: 95},
+                {sizes: "24 x 24 in.", price: 150},
+            ],
+            images: ["/assets/products/flycatcher-large.webp"],
+            productImage: "/assets/products/flycatcher.jpg",
+            thumbnail:["/assets/products/flycatcher-thumbnail.webp"],
+            description: "",
+            year: "2026",
+            timedRelease: {
+                set: false,
+                from: new Date(''),
+                to: new Date(''),
+            },
+
+
+        },
+
+        {
+            id: 8,
             name: "Cartillage",
             slug: "cartillage",
             medium: "Acrylic on canvas",
@@ -383,7 +409,7 @@ export const products = {
             description: "",
             year: "2026",
             timedRelease: {
-                set: true,
+                set: false,
                 from: new Date(2026, 11, 21, 12, 0),
                 to: new Date(2026, 11, 28, 23, 59),
             },
@@ -575,20 +601,7 @@ export const products = {
         },
 
 
-        {
-            id: 6,
-            name: "Unplugged",
-            slug: "unplugged",
-            medium: "Acrylic paint and marker on canvas",
-            size: "11 x 14 inches",
-            price: 500,
-            images: ["/assets/products/unplugged-large.webp",],
-            productImage: "/assets/products/unplugged.jpg",
-            thumbnail:["/assets/products/unplugged-thumbnail.webp", ],
-            description: "Signed by the artist. Does not come stretched or framed.",
-            year: "2026"
-
-        },
+        
 
         {
             id: 6,
@@ -620,6 +633,8 @@ export const products = {
 
         },
 
+       
+
          {
             id: 4,
             name: "Horizon",
@@ -631,6 +646,36 @@ export const products = {
             productImage: "/assets/products/horizon.jpg",
             thumbnail:["/assets/products/horizon-thumbnail.webp"],
             description: "Signed by the artist. Does not come stretched or framed",
+            year: "2026"
+
+        },
+
+        {
+            id: 1,
+            name: "Fly Catcher",
+            slug: "flycatcher",
+            medium: "Acrylic on canvas",
+            size: "15 x 24 inches",
+            price: 2100,
+            images: ["/assets/products/flycatcher-large.webp",],
+            productImage: "/assets/products/flycatcher.JPG",
+            thumbnail: ["/assets/products/flycatcher-thumbnail.webp"],
+            description: "Signed by the artist.",
+            year: "2026"
+
+        },
+
+         {
+            id: 6,
+            name: "Unplugged",
+            slug: "unplugged",
+            medium: "Acrylic paint and marker on canvas",
+            size: "11 x 14 inches",
+            price: 500,
+            images: ["/assets/products/unplugged-large.webp",],
+            productImage: "/assets/products/unplugged.jpg",
+            thumbnail:["/assets/products/unplugged-thumbnail.webp", ],
+            description: "Signed by the artist. Does not come stretched or framed.",
             year: "2026"
 
         },
@@ -664,6 +709,8 @@ export const products = {
             year: "2026"
 
         },
+
+        
     ]
 
     
