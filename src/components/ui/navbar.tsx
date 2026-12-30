@@ -371,7 +371,7 @@ function MobileNav({ cartCount }: { cartCount: number }) {
 }
 
 
-function Navbar() {
+export function Navbar() {
 
   const cart = useCart() as unknown as { getCartSize: number | (() => number) }
   const cartCount =
@@ -385,4 +385,18 @@ function Navbar() {
   )
 }
 
-export default Navbar
+export function DashboardNavbar(){
+
+  return(<nav> <div className="w-screen h-10 px-10 py-5 flex flex-row relative">
+              <Link to="/">
+                <img
+                  draggable={false}
+                  className="absolute w-25 -bottom-8"
+                  src="/assets/graphics/graphic1.webp"
+                  alt="Home"
+                />
+              </Link>
+            </div></nav>)
+
+}
+
