@@ -387,11 +387,11 @@ export function Navbar() {
 
 export function DashboardNavbar(){
 
-  return(<nav> <div className="w-screen h-10 px-10 py-5 flex flex-row relative">
+  return(<nav className='h-20 bg-gray-200 '> <div className="w-screen  px-10  flex flex-row relative">
               <Link to="/">
                 <img
                   draggable={false}
-                  className="absolute w-25 -bottom-8"
+                  className="absolute w-20 top-4"
                   src="/assets/graphics/graphic1.webp"
                   alt="Home"
                 />

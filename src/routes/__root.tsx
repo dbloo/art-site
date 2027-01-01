@@ -73,7 +73,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
          {!isAdmin ?( <Navbar />) :(<DashboardNavbar/>)}
         {isOnSale &&<Banner/>}
         {children}
-        <Footer />
+        {!isAdmin && <Footer />}
         <Scripts />
       </body>
       </CartProvider>
