@@ -52,13 +52,15 @@ function formatAddress(a?: Stripe.Address | null) {
 async function sendOrderEmail(sessionId: string, event: Stripe.Event){
   // The event only holds a summary, so fetch the full session with its items.
   const session = await stripe.checkout.sessions.retrieve(sessionId, {
-    expand: ['line_items', 'payment_intent'],
+    expand: ['line_items', 'payment_intent', 'customer'],
   })
 
   const pi = session.payment_intent as Stripe.PaymentIntent | null
 
   // Newer Stripe API versions move shipping under collected_information.
   const shipping = pi?.shipping
+
+  
 
   const customer = session.customer_details
   const items = session.line_items?.data ?? []

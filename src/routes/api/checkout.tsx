@@ -142,6 +142,9 @@ export const Route = createFileRoute('/api/checkout')({
               },
               quantity: r.qty,
             })),
+             automatic_tax: {
+              enabled: true,
+            },
             shipping_options: [{
               shipping_rate_data: {
                 type: 'fixed_amount',
@@ -157,19 +160,12 @@ export const Route = createFileRoute('/api/checkout')({
               },
             }],
             payment_intent_data: {
-              shipping: {
-                name: address.name,
-                address: {
-                  line1: address.line1, line2: address.line2, city: address.city,
-                  state: address.state, postal_code: address.postal_code, country: address.country,
-                },
+              metadata: {
+                ship_to: [
+                  address.name, address.line1, address.line2, address.city,
+                  address.state, address.postal_code, address.country,
+                ].filter(Boolean).join(', ').slice(0, 500),
               },
-               metadata: {
-                  ship_to: [
-                    address.name, address.line1, address.line2, address.city,
-                    address.state, address.postal_code, address.country,
-                  ].filter(Boolean).join(', ').slice(0, 500),
-                },
             },
             discounts,
             success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
