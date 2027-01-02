@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { decrementStockIfAvailable } from '@/serverFunctions/stock'
-import { processedSessions, originalsStock, orders } from '@/db/schema'
 import Stripe from 'stripe'
 import { Resend } from 'resend'
 
 import { and, eq, gt, sql } from 'drizzle-orm'
 import { products } from '@/siteinfo/products'
 import { getDb } from '@/db'
+import { originalsStock, processedSessions, orders } from '@/db/schema'
 
 const stripe = new Stripe(
   process.env.NODE_ENV === 'development'
@@ -48,16 +48,44 @@ function formatAddress(a?: Stripe.Address | null) {
     .join('<br/>')
 }
 
+async function saveOrder(sessionId: string, livemode: boolean) {
+  const s = await stripe.checkout.sessions.retrieve(sessionId, {
+  expand: ['line_items', 'payment_intent', 'customer'],
+})
+const pi = s.payment_intent as Stripe.PaymentIntent | null
+const customerObj = s.customer as Stripe.Customer | null
+const ship = customerObj?.shipping ?? null
+
+  await getDb().insert(orders).values({
+    sessionId: s.id,
+    paymentIntentId: pi?.id ?? null,
+    livemode,
+    email: s.customer_details?.email ?? null,
+    name: s.customer_details?.name ?? null,
+    phone: s.customer_details?.phone ?? null,
+    shipping: JSON.stringify(ship),    
+    items: JSON.stringify(
+      (s.line_items?.data ?? []).map((i) => ({
+        description: i.description,
+        quantity: i.quantity,
+        amount: i.amount_total,
+      })),
+    ),
+    totalCents: s.amount_total ?? 0,
+  }).onConflictDoNothing()
+}
+
 async function sendOrderEmail(sessionId: string, event: Stripe.Event){
   // The event only holds a summary, so fetch the full session with its items.
   const session = await stripe.checkout.sessions.retrieve(sessionId, {
-    expand: ['line_items', 'payment_intent'],
+    expand: ['line_items', 'payment_intent', 'customer'],
   })
 
   const pi = session.payment_intent as Stripe.PaymentIntent | null
 
   // Newer Stripe API versions move shipping under collected_information.
-  const shipping = pi?.shipping
+const shipping = (session.customer as Stripe.Customer | null)?.shipping
+  
 
   const customer = session.customer_details
   const items = session.line_items?.data ?? []
@@ -159,31 +187,6 @@ async function sendOrderEmail(sessionId: string, event: Stripe.Event){
     console.log("message sent")
 }
 
-async function saveOrder(sessionId: string, livemode: boolean) {
-  const s = await stripe.checkout.sessions.retrieve(sessionId, {
-    expand: ['line_items', 'payment_intent'],
-  })
-  const pi = s.payment_intent as Stripe.PaymentIntent | null
-
-  await getDb().insert(orders).values({
-    sessionId: s.id,
-    paymentIntentId: pi?.id ?? null,
-    livemode,
-    email: s.customer_details?.email ?? null,
-    name: s.customer_details?.name ?? null,
-    phone: s.customer_details?.phone ?? null,
-    shipping: JSON.stringify(pi?.shipping ?? null),
-    items: JSON.stringify(
-      (s.line_items?.data ?? []).map((i) => ({
-        description: i.description,
-        quantity: i.quantity,
-        amount: i.amount_total,
-      })),
-    ),
-    totalCents: s.amount_total ?? 0,
-  }).onConflictDoNothing()
-}
-
 /* ---------- Route ---------- */
 
 export const Route = createFileRoute('/api/webhooks/stripe')({
@@ -215,10 +218,12 @@ export const Route = createFileRoute('/api/webhooks/stripe')({
                 if (claimed.length === 0) return new Response('ok')
 
                 try {
-                  if (completed){ 
+                  if (completed) {
+
                     await sendOrderEmail(session.id, event)
                     await saveOrder(session.id, event.livemode)
-                  }
+
+                    }
 
                   if (expired) {
                     const items: { t: string; s: string }[] = JSON.parse(session.metadata?.cart ?? '[]')

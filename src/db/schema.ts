@@ -66,4 +66,7 @@ export const orders = pgTable('orders', {
     .default('Unfulfilled'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   fulfilledAt: timestamp('fulfilled_at'), // null until fulfilled
+  trackingNumber: text('tracking_number'),
+  carrier: text('carrier'),
+  shippedEmailAt: timestamp('shipped_email_at'),
 })

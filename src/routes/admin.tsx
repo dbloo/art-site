@@ -1,17 +1,20 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { memo, useCallback, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel,
   getSortedRowModel, useReactTable,
   type ColumnDef, type PaginationState,
 } from '@tanstack/react-table'
-import { Check, ChevronLeft, ChevronRight, Copy, MapPin, RefreshCw, Search } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Copy, ExternalLink, MapPin, RefreshCw, Search } from 'lucide-react'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { listOrders, updateOrderStatus } from '#/serverFunctions/orders'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { STATUSES, type OrderStatus } from '@/lib/orderStatus'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { listOrders, updateOrderStatus, fulfillOrder } from '#/serverFunctions/orders'
+import { CARRIERS, trackingUrl, type Carrier } from '@/lib/carriers'
 
 export const Route = createFileRoute('/admin')({
   head: () => ({ meta: [{ name: 'robots', content: 'noindex' }] }),
@@ -23,6 +26,7 @@ export const Route = createFileRoute('/admin')({
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+const dateTimeFmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' })
 
 const statusStyles: Record<OrderStatus, string> = {
   Unfulfilled: 'border-red-200 bg-red-50 text-red-900',
@@ -82,16 +86,23 @@ function toRow(o: OrderRow) {
 }
 type Row = ReturnType<typeof toRow>
 
+function stripeUrl(o: { livemode: boolean; paymentIntentId: string | null }) {
+  return o.paymentIntentId
+    ? `https://dashboard.stripe.com/${o.livemode ? '' : 'test/'}payments/${o.paymentIntentId}`
+    : null
+}
+
 /* ---------- small components ---------- */
 
-function CopyButton({ text }: { text: string }) {
+function CopyButton({ text, label = 'Copy address' }: { text: string; label?: string }) {
   const [done, setDone] = useState(false)
   return (
     <button
       type="button"
-      aria-label="Copy address"
+      aria-label={label}
       className="grid size-9 shrink-0 place-items-center rounded-lg text-neutral-500 hover:bg-neutral-100 active:bg-neutral-200"
-      onClick={async () => {
+      onClick={async (e) => {
+        e.stopPropagation() // don't open the order
         try {
           await navigator.clipboard.writeText(text)
           setDone(true)
@@ -108,32 +119,70 @@ function StatusSelect({
   value, onChange, className = '',
 }: { value: OrderStatus; onChange: (s: OrderStatus) => void; className?: string }) {
   return (
-    <Select value={value} onValueChange={(v) => onChange(v as OrderStatus)}>
-      <SelectTrigger className={`${statusStyles[value]} ${className}`}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
-      </SelectContent>
-    </Select>
+    // Clicks (including ones from the portaled dropdown) must not open the order.
+    <div className="contents" onClick={(e) => e.stopPropagation()}>
+      <Select value={value} onValueChange={(v) => onChange(v as OrderStatus)}>
+        <SelectTrigger className={`${statusStyles[value]} ${className}`}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="border-t border-black/10 pt-4">
+      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">{title}</h3>
+      {children}
+    </section>
+  )
+}
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4 py-1 text-sm">
+      <dt className="shrink-0 text-neutral-500">{label}</dt>
+      <dd className="flex min-w-0 items-center gap-1 text-right">{children}</dd>
+    </div>
   )
 }
 
 const OrderCard = memo(function OrderCard({
-  o, onStatus,
-}: { o: Row; onStatus: (id: number, s: OrderStatus) => void }) {
+  o, onStatus, onOpen,
+}: { o: Row; onStatus: (id: number, s: OrderStatus) => void; onOpen: (id: number) => void }) {
   return (
-    <article className="rounded-2xl border border-black/10 bg-white p-4 shadow-sm">
+    <article
+      tabIndex={0}
+      onClick={() => onOpen(o.id)}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          onOpen(o.id)
+        }
+      }}
+      className="cursor-pointer rounded-2xl border border-black/10 bg-white p-4 shadow-sm active:bg-neutral-50"
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate font-semibold">{o.name ?? 'No name'}</p>
           {o.email && (
-            <a href={`mailto:${o.email}`} className="block truncate text-sm text-neutral-500">
+            <a
+              href={`mailto:${o.email}`}
+              onClick={(e) => e.stopPropagation()}
+              className="block truncate text-sm text-neutral-500"
+            >
               {o.email}
             </a>
           )}
         </div>
-        <p className="font-semibold tabular-nums">{usd.format(o.totalCents / 100)}</p>
+        <div className="flex items-center gap-1">
+          <p className="font-semibold tabular-nums">{usd.format(o.totalCents / 100)}</p>
+          <ChevronRight className="size-4 text-neutral-300" />
+        </div>
       </div>
 
       <ul className="mt-3 space-y-0.5 text-sm">
@@ -166,6 +215,218 @@ const OrderCard = memo(function OrderCard({
   )
 })
 
+/* ---------- order detail panel ---------- */
+
+function OrderSheet({
+  o, open, onOpenChange, onStatus,
+}: {
+  o: Row | null
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  onStatus: (id: number, s: OrderStatus) => void
+}) {
+  const url = o ? stripeUrl(o) : null
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent className="w-full gap-0 overflow-y-auto p-0 sm:max-w-lg">
+        {o && (
+          <>
+            <SheetHeader className="border-b border-black/10 p-5 pr-12">
+              <SheetTitle className="text-2xl font-black">Order #{o.id}</SheetTitle>
+              <SheetDescription>
+                {dateTimeFmt.format(o.ts)}
+                {!o.livemode && ' · Test mode'}
+              </SheetDescription>
+            </SheetHeader>
+
+            <div className="flex flex-col gap-5 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+              <div className="flex flex-col gap-3">
+                <StatusSelect
+                  value={o.status}
+                  onChange={(s) => onStatus(o.id, s)}
+                  className="h-11 w-full"
+                />
+                {url ? (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-11 items-center justify-center gap-2 rounded-md bg-black text-sm font-medium text-white hover:bg-black/85"
+                  >
+                    View in Stripe <ExternalLink className="size-4" />
+                  </a>
+                ) : (
+                  <p className="text-sm text-neutral-500">No Stripe payment is linked to this order.</p>
+                )}
+              </div>
+
+              <Section title="Items">
+                <ul className="space-y-1 text-sm">
+                  {o.itemLines.length
+                    ? o.itemLines.map((l, n) => <li key={n}>{l}</li>)
+                    : <li className="text-neutral-500">No items recorded</li>}
+                </ul>
+                <div className="mt-3 flex justify-between border-t border-dashed border-black/10 pt-3 font-semibold">
+                  <span>Total paid</span>
+                  <span className="tabular-nums">{usd.format(o.totalCents / 100)}</span>
+                </div>
+              </Section>
+
+              <Section title="Customer">
+                <dl>
+                  <Field label="Name">{o.name ?? '—'}</Field>
+                  <Field label="Email">
+                    {o.email ? <a href={`mailto:${o.email}`} className="break-all underline">{o.email}</a> : '—'}
+                  </Field>
+                  <Field label="Phone">
+                    {o.phone ? <a href={`tel:${o.phone}`} className="underline">{o.phone}</a> : '—'}
+                  </Field>
+                </dl>
+              </Section>
+
+              <Section title="Ship to">
+                <div className="flex items-start gap-2 rounded-xl bg-neutral-50 p-3 text-sm">
+                  <address className="flex-1 not-italic leading-snug">
+                    {o.addressLines.length
+                      ? o.addressLines.map((l, n) => <div key={n}>{l}</div>)
+                      : 'No address'}
+                  </address>
+                  {o.addressLines.length > 0 && <CopyButton text={o.addressLines.join('\n')} />}
+                </div>
+              </Section>
+
+              <Section title="Details">
+                <dl>
+                  <Field label="Placed">{dateTimeFmt.format(o.ts)}</Field>
+                  <Field label="Fulfilled">
+                    {o.fulfilledAt ? dateTimeFmt.format(new Date(o.fulfilledAt)) : '—'}
+                  </Field>
+                  <Field label="Mode">{o.livemode ? 'Live' : 'Test'}</Field>
+                  <Field label="Session">
+                    <span className="break-all font-mono text-xs">{o.sessionId}</span>
+                    <CopyButton text={o.sessionId} label="Copy session ID" />
+                  </Field>
+                  {o.paymentIntentId && (
+                    <Field label="Payment">
+                      <span className="break-all font-mono text-xs">{o.paymentIntentId}</span>
+                      <CopyButton text={o.paymentIntentId} label="Copy payment ID" />
+                    </Field>
+                  )}
+                  {o.trackingNumber && (
+                    <Field label="Tracking">
+                        {trackingUrl(o.carrier, o.trackingNumber) ? (
+                        <a
+                            href={trackingUrl(o.carrier, o.trackingNumber)!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-all font-mono text-xs underline"
+                        >
+                            {o.carrier} {o.trackingNumber}
+                        </a>
+                        ) : (
+                        <span className="break-all font-mono text-xs">{o.carrier} {o.trackingNumber}</span>
+                        )}
+                        <CopyButton text={o.trackingNumber} label="Copy tracking number" />
+                    </Field>
+                    )}
+                    {o.trackingNumber && (
+                    <Field label="Shipping email">
+                        {o.shippedEmailAt ? dateTimeFmt.format(new Date(o.shippedEmailAt)) : 'Not sent'}
+                    </Field>
+                    )}
+                </dl>
+              </Section>
+            </div>
+          </>
+        )}
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function FulfillDialog({
+  o, onCancel, onConfirm,
+}: {
+  o: Row
+  onCancel: () => void
+  onConfirm: (input: { id: number; tracking: string; carrier: Carrier; notify: boolean }) => void
+}) {
+  const [tracking, setTracking] = useState(o.trackingNumber ?? '')
+  const [carrier, setCarrier] = useState<Carrier>((o.carrier as Carrier) ?? 'USPS')
+  const [notify, setNotify] = useState(!!o.email)
+  const canEmail = !!o.email
+  const sending = notify && canEmail
+  const missing = sending && !tracking.trim()
+
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onCancel() }}>
+      <DialogContent className="sm:max-w-md">
+        <form
+          className="grid gap-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!missing) onConfirm({ id: o.id, tracking: tracking.trim(), carrier, notify: sending })
+          }}
+        >
+          <DialogHeader>
+            <DialogTitle>Mark order #{o.id} fulfilled</DialogTitle>
+            <DialogDescription>
+              {o.name ?? 'Customer'}{o.email ? ` · ${o.email}` : ''}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="grid gap-2">
+            <label htmlFor="carrier" className="text-sm font-medium">Carrier</label>
+            <Select value={carrier} onValueChange={(v) => setCarrier(v as Carrier)}>
+              <SelectTrigger id="carrier" className="h-11 w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {CARRIERS.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="grid gap-2">
+            <label htmlFor="tracking" className="text-sm font-medium">Tracking number</label>
+            <Input
+              id="tracking"
+              autoFocus
+              autoComplete="off"
+              value={tracking}
+              onChange={(e) => setTracking(e.target.value)}
+              placeholder="Paste or type the tracking number"
+              className="h-11"
+            />
+          </div>
+
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5 size-4"
+              checked={sending}
+              disabled={!canEmail}
+              onChange={(e) => setNotify(e.target.checked)}
+            />
+            <span>
+              Email the customer a shipping confirmation
+              {!canEmail && <span className="text-neutral-500"> (no email on this order)</span>}
+            </span>
+          </label>
+
+          <DialogFooter className="gap-2">
+            <Button type="button" variant="outline" onClick={onCancel} className="h-11 sm:h-9">
+              Cancel
+            </Button>
+            <Button type="submit" disabled={missing} className="h-11 sm:h-9">
+              {sending ? 'Fulfill & email customer' : 'Mark fulfilled'}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 /* ---------- page ---------- */
 
 function AdminOrders() {
@@ -179,24 +440,82 @@ function AdminOrders() {
   const [sortKey, setSortKey] = useState<SortKey>('newest')
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 20 })
 
+  // The open order is looked up live, so status changes show up in the panel right away.
+  // selectedId is kept after closing so the panel doesn't go blank during its close animation.
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const openOrder = useCallback((id: number) => {
+    setSelectedId(id)
+    setSheetOpen(true)
+  }, [])
+  const selected = data.find((o) => o.id === selectedId) ?? null
+
   const goFirstPage = () => setPagination((p) => ({ ...p, pageIndex: 0 }))
 
   // Stable callback: columns and memoized cards don't re-render when one order changes.
   const dataRef = useRef(data)
   dataRef.current = data
   const updateStatus = useCallback(async (id: number, status: OrderStatus) => {
-    const previous = dataRef.current.find((o) => o.id === id)?.status
-    setData((rows) => rows.map((o) => (o.id === id ? { ...o, status } : o))) // optimistic
+    const previous = dataRef.current.find((o) => o.id === id)
+    setData((rows) =>
+      rows.map((o) =>
+        o.id === id
+          ? { ...o, status, fulfilledAt: status === 'Fulfilled' ? new Date() : null }
+          : o,
+      ),
+    ) // optimistic
     try {
       await updateOrderStatus({ data: { id, status } })
       setError('')
     } catch {
-      if (previous) {
-        setData((rows) => rows.map((o) => (o.id === id ? { ...o, status: previous } : o)))
-      }
+      if (previous) setData((rows) => rows.map((o) => (o.id === id ? previous : o)))
       setError('Could not update that order. Please try again.')
     }
   }, [])
+
+  const [fulfillId, setFulfillId] = useState<number | null>(null)
+const fulfilling = data.find((o) => o.id === fulfillId) ?? null
+const [notice, setNotice] = useState('')
+
+// Picking "Fulfilled" opens the dialog. Other statuses save right away.
+const requestStatus = useCallback((id: number, status: OrderStatus) => {
+  if (status === 'Fulfilled') setFulfillId(id)
+  else updateStatus(id, status)
+}, [updateStatus])
+
+async function confirmFulfill(input: { id: number; tracking: string; carrier: Carrier; notify: boolean }) {
+  const previous = data.find((o) => o.id === input.id)
+  setData((rows) =>
+    rows.map((o) =>
+      o.id === input.id
+        ? {
+            ...o,
+            status: 'Fulfilled' as const,
+            fulfilledAt: new Date(),
+            carrier: input.carrier,
+            trackingNumber: input.tracking || null,
+          }
+        : o,
+    ),
+  )
+  setFulfillId(null)
+  try {
+    const res = await fulfillOrder({ data: input })
+    if (res.emailed) {
+      setData((rows) => rows.map((o) => (o.id === input.id ? { ...o, shippedEmailAt: new Date() } : o)))
+    }
+    setNotice(
+      res.emailed ? 'Shipping email sent.'
+      : res.emailError ? `Saved, but the email didn't send: ${res.emailError}`
+      : '',
+    )
+    setError('')
+    setTimeout(() => setNotice(''), 8000)
+  } catch {
+    if (previous) setData((rows) => rows.map((o) => (o.id === input.id ? previous : o)))
+    setError('Could not mark that order fulfilled. Please try again.')
+  }
+}
 
   async function refresh() {
     setRefreshing(true)
@@ -276,14 +595,14 @@ function AdminOrders() {
       cell: ({ row }) => (
         <StatusSelect
           value={row.original.status}
-          onChange={(s) => updateStatus(row.original.id, s)}
+          onChange={(s) => requestStatus(row.original.id, s)}
           className="h-9 w-40"
         />
       ),
     },
     // Hidden column: the only one the search box looks at.
     { id: 'search', header: '', accessorFn: (o) => o.search, enableSorting: false },
-  ], [updateStatus])
+  ], [requestStatus])
 
   const table = useReactTable({
     data,
@@ -390,7 +709,7 @@ function AdminOrders() {
             {/* Mobile: cards */}
             <div className="mt-4 grid gap-3 lg:hidden">
               {rows.map((row) => (
-                <OrderCard key={row.id} o={row.original} onStatus={updateStatus} />
+                <OrderCard key={row.id} o={row.original} onStatus={requestStatus} onOpen={openOrder} />
               ))}
             </div>
 
@@ -413,7 +732,18 @@ function AdminOrders() {
                 </TableHeader>
                 <TableBody>
                   {rows.map((row) => (
-                    <TableRow key={row.id} className="hover:bg-neutral-50">
+                    <TableRow
+                      key={row.id}
+                      tabIndex={0}
+                      onClick={() => openOrder(row.original.id)}
+                      onKeyDown={(e) => {
+                        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault()
+                          openOrder(row.original.id)
+                        }
+                      }}
+                      className="cursor-pointer hover:bg-neutral-50 focus-visible:bg-neutral-50 focus-visible:outline-none"
+                    >
                       {row.getVisibleCells().map((cell) => (
                         <TableCell key={cell.id} className="py-4 align-top">
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -447,6 +777,21 @@ function AdminOrders() {
           </>
         )}
       </div>
+
+      {notice && <p className="mt-3 text-sm text-green-700">{notice}</p>}
+
+      {fulfilling && (
+  <FulfillDialog
+    key={fulfilling.id}
+    o={fulfilling}
+    onCancel={() => setFulfillId(null)}
+    onConfirm={confirmFulfill}
+  />
+)}
+
+
+
+      <OrderSheet o={selected} open={sheetOpen} onOpenChange={setSheetOpen} onStatus={requestStatus} />
     </div>
   )
 }
