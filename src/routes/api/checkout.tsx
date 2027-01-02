@@ -74,6 +74,13 @@ export const Route = createFileRoute('/api/checkout')({
             return Response.json({ error: 'Invalid cart' }, { status: 400 })
           }
 
+          if (
+  !address?.name || !address.line1 || !address.city || !address.postal_code ||
+  !(SHIPPING_COUNTRIES as readonly string[]).includes(address.country)
+) {
+  return Response.json({ error: 'Invalid shipping address' }, { status: 400 })
+}
+
           // 1. Resolve everything from your own data, never from client prices
           const resolved = cart.map((item: any) => {
             const r = resolveItem(item)
@@ -123,6 +130,23 @@ export const Route = createFileRoute('/api/checkout')({
         reserved.push(r.name)
       }
 
+      const clip = (v: unknown) => String(v ?? '').slice(0, 200)
+
+      const customer = await stripe.customers.create({
+  name: address.name,
+  shipping: {
+    name: address.name,
+    address: {
+      line1: address.line1,
+      line2: address.line2 || undefined,
+      city: address.city,
+      state: address.state || undefined,
+      postal_code: address.postal_code,
+      country: address.country,
+    },
+  },
+})
+
           // 4. Create the Checkout Session
           const baseUrl =
             process.env.NODE_ENV === 'development'
@@ -131,6 +155,7 @@ export const Route = createFileRoute('/api/checkout')({
 
           const session = await stripe.checkout.sessions.create({
             mode: 'payment',
+            customer: customer.id,
             line_items: resolved.map((r) => ({
               price_data: {
                 currency: 'usd',
@@ -181,6 +206,13 @@ export const Route = createFileRoute('/api/checkout')({
                   q: r.qty,
                 }))
               ),
+              ship_name: clip(address.name),
+              ship_line1: clip(address.line1),
+              ship_line2: clip(address.line2),
+              ship_city: clip(address.city),
+              ship_state: clip(address.state),
+              ship_zip: clip(address.postal_code),
+              ship_country: clip(address.country),
             },
           })
 

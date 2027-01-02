@@ -8,8 +8,9 @@ import { CartProvider } from '#/context/CartContext'
 import { Banner } from '#/components/ui/banner'
 import { isOnSale } from '#/components/ui/sale'
 
+import { useLocation } from '@tanstack/react-router'
 
-import Navbar from '../components/ui/navbar'
+import {Navbar, DashboardNavbar} from '../components/ui/navbar'
 
 import appCss from '../styles.css?url'
 
@@ -58,6 +59,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation()
+  const isAdmin = pathname.startsWith('/admin')
+
   return (
     <html lang="en">
       <head>
@@ -66,10 +70,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <CartProvider>
 
       <body>
-         <Navbar />
+         {!isAdmin ?( <Navbar />) :(<DashboardNavbar/>)}
         {isOnSale &&<Banner/>}
         {children}
-        <Footer />
+        {!isAdmin && <Footer />}
         <Scripts />
       </body>
       </CartProvider>
