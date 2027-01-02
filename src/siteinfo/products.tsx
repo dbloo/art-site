@@ -1,5 +1,5 @@
 
-export const sellingPrints = [ "SRII", "Heelflip", "Unplugged", "Moore", "What if not! Complete??", "Fly Catcher"]
+export const sellingPrints = [ "SRII", "Heelflip", "Unplugged", "Moore", "What if not! Complete??", "Fly Catcher", "Frontman"]
 export const sellingOriginals = ["Horizon", "Fly Catcher",  "Unplugged", "SRII", "Proto", "Frontman"]
 
 
@@ -425,9 +425,9 @@ export const products = {
             size: "24 x 24 inches",
             price: 250,
             prints: [
-               {sizes: "8 x 10 in.", price: 50},
-                {sizes: "11 x 14 in.", price: 95},
-                {sizes: "20 x 24 in.", price: 150},
+               {sizes: "8 x 8 in.", price: 50},
+                {sizes: "12 x 12 in.", price: 95},
+                {sizes: "24 x 24 in.", price: 150},
             ],
             images: ["/assets/products/frontman-large.webp"],
             productImage: "/assets/products/frontman.JPG",
